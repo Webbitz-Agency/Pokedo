@@ -2569,10 +2569,12 @@ const DEFAULT_APP_SETTINGS: AppSettings = {
     logo_url: "",
     business_name: "Pokedo",
     vat_number: "",
-    business_phone: "+390571544259",
-    personal_name: "Admin",
+    // Telefono e indirizzo arrivano SEMPRE dalle API (/api/public/settings):
+    // nessun dato reale nei fallback, così il codice è riusabile per altri tenant.
+    business_phone: "",
+    personal_name: "",
     personal_phone: "",
-    address: "Via del Centro 12, San Miniato (PI)"
+    address: ""
   },
   site: {
     poke_phase_labels: {
