@@ -19,6 +19,17 @@ import { isPokeManagerMarketingPortal } from "./portal";
 import type { UiLanguage } from "./i18n";
 import { ShellProvider } from "./shell/ShellContext";
 import { CheckoutPage } from "./pages/CheckoutPage";
+import { TableAllergenModal } from "./pages/TableAllergenModal";
+import { TablePokeBar } from "./pages/TablePokeBar";
+import { TablePokeSummarySheet } from "./pages/TablePokeSummarySheet";
+import { TableAccessRevokedScreen } from "./pages/TableAccessRevokedScreen";
+import { TableGuestModal } from "./pages/TableGuestModal";
+import { TableOrderSuccessModal } from "./pages/TableOrderSuccessModal";
+import { TotemOrderSuccess } from "./pages/TotemOrderSuccess";
+import { TotemKeyboard } from "./pages/TotemKeyboard";
+import { TotemCategorySidebar } from "./pages/TotemCategorySidebar";
+import { TotemLoginScreen } from "./pages/TotemLoginScreen";
+import { TotemCheckoutPage } from "./pages/TotemCheckoutPage";
 import { HomePage } from "./pages/HomePage";
 import { MenuPage } from "./pages/MenuPage";
 import { PokeBuilderPage } from "./pages/PokeBuilderPage";
@@ -6352,106 +6363,11 @@ export default function App() {
         </div>
       )}
 
-      {tableOrderSuccessOpen && isTableOrderMode && (
-        <div className="overlay modal-center">
-          <article className="info-modal table-order-success-modal">
-            <div className="checkout-complete-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M9.2 16.2 5.5 12.5l-1.4 1.4 5.1 5.1L20 8.2l-1.4-1.4z" />
-              </svg>
-            </div>
-            <h3>{t("orderSent")}</h3>
-            <p>{t("orderSentSub")}</p>
-            <div className="table-order-success-progress">
-              <span />
-            </div>
-          </article>
-        </div>
-      )}
+      {tableOrderSuccessOpen && isTableOrderMode && <TableOrderSuccessModal />}
 
-      {isTableOrderMode && tableGuestModalOpen && (
-        <div className="overlay modal-center" onClick={(e) => e.stopPropagation()}>
-          <article className="info-modal table-guest-modal">
-            <span className="table-guest-badge">Tavolo {tableOrderNumber}</span>
-            <h3>{t("tableWelcome")}</h3>
-            {tableGuestsList.length > 0 ? (
-              <p>
-                {t("tableGuestsPresent", { guests: tableGuestsList.join(", ") })}
-              </p>
-            ) : (
-              <p>{t("tableGuestsEmpty")}</p>
-            )}
-            <form
-              className="admin-form"
-              onSubmit={(e) => {
-                e.preventDefault();
-                submitTableGuestName();
-              }}
-            >
-              <label className="field-label settings-field-wide">
-                <span>
-                  {t("tableGuestCount")}
-                  <small className="table-covers-hint">
-                    {" "}— quante persone stai ordinando con <em>questo dispositivo</em>?
-                  </small>
-                </span>
-                <SmartNumberInput
-                  min={1}
-                  max={10}
-                  value={tableGuestCount}
-                  onValueChange={(next) => setTableGuestCount(Math.max(1, Math.min(10, Number(next) || 1)))}
-                />
-              </label>
-              <label className="field-label settings-field-wide">
-                <span>{t("tableGuestName")}</span>
-              <input
-                autoFocus
-                placeholder={t("tableGuestNamePlaceholder")}
-                value={tableGuestInput}
-                onChange={(e) => setTableGuestInput(e.target.value)}
-              />
-              </label>
-              {activeTableCoverRule && (
-                <p className="table-cover-preview">
-                  {t("tableCoverPre")} <strong>{activeTableCoverRule.name}</strong> ({formatCurrency(activeTableCoverRule.cost_pp)} {t("tableCoverPerPerson")}).
-                  {" "}{t("tableDeviceTotal")}{" "}
-                  <strong>{formatCurrency(activeTableCoverRule.cost_pp * tableGuestCount)}</strong>.
-                </p>
-              )}
-              <button
-                className="cta"
-                type="submit"
-                disabled={saving || !tableGuestInput.trim()}
-              >
-                {saving ? <span className="page-loading-spinner btn-inline-spinner" aria-hidden="true" /> : t("tableConfirmName")}
-              </button>
-            </form>
-          </article>
-        </div>
-      )}
+      {isTableOrderMode && tableGuestModalOpen && <TableGuestModal />}
 
-      {isTableOrderMode && tableAccessRevoked && (
-        <div className="overlay modal-center" onClick={(e) => e.stopPropagation()}>
-          <article className="info-modal table-guest-modal">
-            <span className="table-guest-badge">Tavolo {tableOrderNumber}</span>
-            <h3>{t("tableUnavailable")}</h3>
-            <p>
-              {t("tableClosed1")}
-              <br />
-              {t("tableClosed2")}
-              <br />
-              {t("tableClosed3")}
-              <br />
-              <small>{t("tableClosedTeam")}</small>
-            </p>
-            <div className="admin-modal-actions">
-              <button className="cta" onClick={() => leaveClosedTable("home")}>
-                {t("tableBackToSite")}
-              </button>
-            </div>
-          </article>
-        </div>
-      )}
+      {isTableOrderMode && tableAccessRevoked && <TableAccessRevokedScreen />}
 
         <div className={`language-fab ${languageMenuOpen ? "open" : ""}`.trim()}>
           <button
@@ -6501,49 +6417,8 @@ export default function App() {
           </div>
         </div>
 
-      {route === "/crea-la-tua-poke" && isTableOrderMode && (
-        <button
-          className="table-summary-fab"
-          onClick={() => setMobilePokeSummarySheetOpen(true)}
-          type="button"
-        >
-          {t("pokeSummaryTitle")}
-        </button>
-      )}
-      {route === "/crea-la-tua-poke" && isTableOrderMode && mobilePokeSummarySheetOpen && (
-        <div className="mobile-poke-summary-overlay" onClick={() => setMobilePokeSummarySheetOpen(false)}>
-          <section className="mobile-poke-summary-sheet" onClick={(e) => e.stopPropagation()}>
-            <header className="mobile-poke-summary-head">
-              <h4>{t("pokeSummaryTitle")}</h4>
-              <button
-                type="button"
-                className="mobile-poke-summary-close"
-                onClick={() => setMobilePokeSummarySheetOpen(false)}
-                aria-label={t("closePokeSummary")}
-              >
-                <wa-icon name="xmark" variant="solid" aria-hidden="true"></wa-icon>
-              </button>
-            </header>
-            <ul className="mobile-poke-summary-ul">
-              <li>
-                <span className="poke-summary-phase-label">{t("phase_size")}</span>
-                <strong className="poke-summary-strong poke-summary-strong--size">
-                  {selectedBuilder?.name || t("nonePrefix")}
-                  {selectedBuilder ? (
-                    <span className="poke-summary-size-price">{formatCurrency(selectedBuilder.price)}</span>
-                  ) : null}
-                </strong>
-              </li>
-              {pokeSummaryRows.map((row) => (
-                <li key={`mobile-summary-${row.label}`}>
-                  <span className="poke-summary-phase-label">{row.label}</span>
-                  <strong className="poke-summary-strong">{pokeSummaryRowStrongContent(row)}</strong>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </div>
-      )}
+      {route === "/crea-la-tua-poke" && isTableOrderMode && <TablePokeBar />}
+      {route === "/crea-la-tua-poke" && isTableOrderMode && mobilePokeSummarySheetOpen && <TablePokeSummarySheet />}
       {loading && (
         <section className="container page-loading" aria-live="polite" aria-busy="true">
           <span className="page-loading-spinner" aria-hidden="true"></span>
@@ -6553,176 +6428,16 @@ export default function App() {
       {error && <div className="container state error">{error}</div>}
 
       {/* ── Totem login screen ─────────────────────────────────────────────── */}
-      {route === "/totem" && !isTotemLoggedIn && (
-        <div className="totem-login-screen">
-          <div className="totem-login-card">
-            <div className="totem-login-logo">
-              {appSettings.activity.logo_url ? (
-                <img src={resolveMediaSrc(appSettings.activity.logo_url)} alt={appSettings.activity.business_name} className="totem-login-logo-img" />
-              ) : (
-                <span className="totem-login-brand">{appSettings.activity.business_name || "Pokedo"}</span>
-              )}
-            </div>
-            <h2 className="totem-login-title">Accesso Totem</h2>
-            <p className="totem-login-sub">Inserisci la password per attivare il totem di ordinazione.</p>
-            <form
-              className="totem-login-form"
-              onSubmit={(e) => { e.preventDefault(); void submitTotemLogin(); }}
-            >
-              <input
-                type="password"
-                className="totem-login-input"
-                placeholder="Password"
-                value={totemPasswordInput}
-                onChange={(e) => setTotemPasswordInput(e.target.value)}
-                autoFocus
-              />
-              {totemLoginError && <p className="totem-login-error">{totemLoginError}</p>}
-              <button
-                type="submit"
-                className="totem-login-btn"
-                disabled={totemLoginBusy || !totemPasswordInput.trim()}
-              >
-                {totemLoginBusy ? "Accesso…" : "Entra"}
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
+      {route === "/totem" && !isTotemLoggedIn && <TotemLoginScreen />}
 
       {/* ── Totem global sidebar — shown on all /totem/* routes ─────────── */}
-      {isTotemLoggedIn && menu && (route === "/totem" || route === "/totem/crea-la-tua-poke" || route === "/totem/completa-ordine") && (
-        <nav className="totem-category-sidebar" aria-label="Categorie menu">
-          <ul className="totem-category-sidebar__list">
-            {(menu.categories ?? []).filter((cat: any) => !cat.hidden).map((cat: any) => {
-              const iconSrc = categoryHomeIcon(cat.name);
-              const handleClick = () => {
-                if (route !== "/totem") {
-                  goTo("/totem");
-                  setTimeout(() => {
-                    const el = document.getElementById(`menu-category-${cat.id}`);
-                    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-                  }, 300);
-                } else {
-                  const el = document.getElementById(`menu-category-${cat.id}`);
-                  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-                }
-              };
-              return (
-                <li key={cat.id}>
-                  {iconSrc ? (
-                    <button
-                      type="button"
-                      className="category-carousel-card category-carousel-card--split-editorial totem-sidebar-cat-card"
-                      onClick={handleClick}
-                    >
-                      <div className="category-carousel-card-visual category-carousel-card-visual--icon category-carousel-card-visual--split-editorial">
-                        <div className="category-carousel-card-media category-carousel-card-media--icon category-carousel-card-media--split-editorial">
-                          <img
-                            className="category-carousel-card-icon-img"
-                            src={iconSrc}
-                            alt=""
-                            aria-hidden="true"
-                            data-carousel-icon={categoryCarouselIconKind(iconSrc)}
-                          />
-                        </div>
-                        <h4 className="category-carousel-card-title">{cat.name}</h4>
-                      </div>
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      className="totem-category-sidebar__btn"
-                      onClick={handleClick}
-                    >
-                      {cat.name}
-                    </button>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      )}
+      {isTotemLoggedIn && menu && (route === "/totem" || route === "/totem/crea-la-tua-poke" || route === "/totem/completa-ordine") && <TotemCategorySidebar />}
 
       {/* ── Totem virtual keyboard ───────────────────────────────────────── */}
-      {isTotemLoggedIn && totemKbField && (
-        <div className="totem-keyboard">
-          <button
-            type="button"
-            className="totem-keyboard__close"
-            onPointerDown={(e) => { e.preventDefault(); setTotemKbField(null); }}
-            aria-label="Chiudi tastiera"
-          >
-            ✕
-          </button>
-          {TOTEM_KB_ROWS.map((row, ri) => (
-            <div key={ri} className="totem-keyboard__row">
-              {/* Numeri: riga 0 — nessun tasto speciale */}
-              {row.map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  className="totem-keyboard__key"
-                  onPointerDown={(e) => {
-                    e.preventDefault();
-                    /* I numeri non cambiano maiuscolo/minuscolo */
-                    const isDigit = ri === 0;
-                    handleTotemKey(isDigit ? k : (totemKbCaps ? k.toUpperCase() : k.toLowerCase()));
-                  }}
-                >
-                  {ri === 0 ? k : (totemKbCaps ? k.toUpperCase() : k.toLowerCase())}
-                </button>
-              ))}
-              {/* ⌫ sull'ultima riga lettere (Z…M) */}
-              {ri === 3 && (
-                <button
-                  type="button"
-                  className="totem-keyboard__key totem-keyboard__key--wide"
-                  onPointerDown={(e) => { e.preventDefault(); handleTotemKey("⌫"); }}
-                >
-                  ⌫
-                </button>
-              )}
-            </div>
-          ))}
-          <div className="totem-keyboard__row">
-            <button
-              type="button"
-              className="totem-keyboard__key totem-keyboard__key--caps"
-              onPointerDown={(e) => { e.preventDefault(); setTotemKbCaps((c) => !c); }}
-            >
-              {totemKbCaps ? "⇧ MAIUSC" : "⇧ minusc"}
-            </button>
-            <button
-              type="button"
-              className="totem-keyboard__key totem-keyboard__key--space"
-              onPointerDown={(e) => { e.preventDefault(); handleTotemKey(" "); }}
-            >
-              SPAZIO
-            </button>
-            <button
-              type="button"
-              className="totem-keyboard__key totem-keyboard__key--enter"
-              onPointerDown={(e) => { e.preventDefault(); setTotemKbField(null); }}
-            >
-              INVIO ↵
-            </button>
-          </div>
-        </div>
-      )}
+      {isTotemLoggedIn && totemKbField && <TotemKeyboard />}
 
       {/* ── Totem order success overlay ───────────────────────────────────── */}
-      {totemOrderSuccess && (
-        <div className="totem-order-success-overlay">
-          <div className="totem-order-success-card">
-            <div className="totem-order-success-icon" aria-hidden="true">✓</div>
-            <h2>{t("totemOrderSentTitle")}</h2>
-            <p>{t("totemOrderSentSub")}</p>
-            <p className="totem-order-success-reset">{t("totemOrderSentReset")}</p>
-          </div>
-        </div>
-      )}
+      {totemOrderSuccess && <TotemOrderSuccess />}
 
       {!loading && !error && route === "/" && home && menu && <HomePage />}
 
@@ -7028,221 +6743,7 @@ export default function App() {
       })()}
 
       {/* ── Totem inline checkout (without pickup time/contact details) ─── */}
-      {!loading && !error && (route === "/completa-ordine" || route === "/totem/completa-ordine") && isTotemLoggedIn && (
-        <section className="checkout-page checkout-page--totem">
-          <div className="checkout-hero">
-            <div className="container">
-              <p className="section-kicker">Totem</p>
-              <h2>{t("totemSummaryTitle")}</h2>
-            </div>
-          </div>
-          <div className="container section-padding checkout-flow">
-            <article className="card checkout-step-card">
-              {orderItemsList.length === 0 ? (
-                <div className="empty-checkout">
-                  <p>{t("emptyOrder")}</p>
-                  <button className="menu-cta" onClick={goToMenuPage}>{t("backToMenu")}</button>
-                </div>
-              ) : (
-                <>
-                  <div className="order-list checkout-order-list">
-                    {orderItemsList.map((item) => (
-                      <div key={item.id} className="order-row">
-                        <div className="order-row-main">
-                          <div className="order-row-head">
-                            <strong>{item.name}</strong>
-                            <span className="order-row-price">{formatCurrency(item.price * item.quantity)}</span>
-                          </div>
-                          <p>{formatCurrency(item.price)} x {item.quantity}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="order-total">
-                    <strong>{t("total")}</strong>
-                    <strong>{formatCurrency(orderTotalAmount)}</strong>
-                  </div>
-                  <div className="totem-checkout-name-form">
-                    {/* Step 1: scelta ritiro ora / più tardi */}
-                    {totemPickupChoice === null && (
-                      <div className="totem-pickup-choice">
-                        <h3>{t("totemPickupWhen")}</h3>
-                        <div className="totem-pickup-choice-btns">
-                          <button
-                            className="cta big totem-pickup-btn"
-                            onClick={() => setTotemPickupChoice("now")}
-                          >
-                            {t("totemPickupNow")}
-                          </button>
-                          <button
-                            className="cta big totem-pickup-btn totem-pickup-btn--later"
-                            onClick={() => setTotemPickupChoice("later")}
-                          >
-                            {t("totemPickupLater")}
-                          </button>
-                        </div>
-                        <button className="checkout-back-btn" onClick={goToMenuPage}>
-                          {t("backToMenu")}
-                        </button>
-                      </div>
-                    )}
-
-                    {/* Step 2a: selezione orario (solo se "più tardi") */}
-                    {totemPickupChoice === "later" && (
-                      <div className="totem-later-time">
-                        <h3>{t("totemPickupTimeTitle")}</h3>
-                        <div className="checkout-date-row">
-                          <label htmlFor="totem-pickup-date">{t("pickupDay")}</label>
-                          <input
-                            id="totem-pickup-date"
-                            type="date"
-                            min={todayIsoForPickup}
-                            value={menuCheckoutForm.pickup_date}
-                            onChange={(e) => handlePickupDateChange(e.target.value)}
-                          />
-                        </div>
-                        {pickupDateNotice && (
-                          <p className="checkout-date-closed-banner" role="alert">{pickupDateNotice}</p>
-                        )}
-                        <div className="checkout-time-selects">
-                          <select
-                            value={menuCheckoutForm.pickup_hour}
-                            onChange={(e) => setMenuCheckoutForm((old) => ({ ...old, pickup_hour: e.target.value, pickup_minute: "" }))}
-                          >
-                            <option value="">{t("selectHour")}</option>
-                            {pickupAllowedHours.map((hour) => (
-                              <option key={hour} value={hour}>{hour}</option>
-                            ))}
-                          </select>
-                          <span>:</span>
-                          <select
-                            value={menuCheckoutForm.pickup_minute}
-                            onChange={(e) => setMenuCheckoutForm((old) => ({ ...old, pickup_minute: e.target.value }))}
-                          >
-                            <option value="">{t("selectMinutes")}</option>
-                            {pickupAllowedMinutesForHour.map((minute) => (
-                              <option key={minute} value={minute}>{minute}</option>
-                            ))}
-                          </select>
-                        </div>
-                        <button
-                          className="checkout-back-btn"
-                          onClick={() => setTotemPickupChoice(null)}
-                        >
-                          {t("back")}
-                        </button>
-                      </div>
-                    )}
-
-                    {/* Step 2b/3: form dati cliente (visibile quando scelta fatta e orario valido) */}
-                    {totemPickupChoice !== null && (
-                      totemPickupChoice === "now" ||
-                      (totemPickupChoice === "later" && menuCheckoutForm.pickup_date && menuCheckoutForm.pickup_hour && menuCheckoutForm.pickup_minute)
-                    ) && (
-                      <>
-                        {totemPickupChoice === "later" && (
-                          <p className="totem-later-summary">
-                            {t("pickupLabel")}: <strong>{formatDateDdMmYyyy(menuCheckoutForm.pickup_date)} {menuCheckoutForm.pickup_hour}:{menuCheckoutForm.pickup_minute}</strong>
-                            <button className="totem-later-edit-btn" onClick={() => setMenuCheckoutForm((old) => ({ ...old, pickup_hour: "", pickup_minute: "" }))}>
-                              {t("edit")}
-                            </button>
-                          </p>
-                        )}
-                        <h3>{t("customerData")}</h3>
-                        <div className="form-grid">
-                          <input
-                            placeholder={t("firstNamePlaceholder")}
-                            value={menuCheckoutForm.first_name}
-                            readOnly
-                            className={totemKbField === "first_name" ? "totem-kb-active-input" : ""}
-                            onPointerDown={(e) => { e.preventDefault(); setTotemKbField("first_name"); setTotemKbCaps(true); }}
-                          />
-                          <input
-                            placeholder={t("lastNamePlaceholder")}
-                            value={menuCheckoutForm.last_name}
-                            readOnly
-                            className={totemKbField === "last_name" ? "totem-kb-active-input" : ""}
-                            onPointerDown={(e) => { e.preventDefault(); setTotemKbField("last_name"); setTotemKbCaps(true); }}
-                          />
-                          {totemPickupChoice === "later" && (
-                            <input
-                              placeholder={`${t("phonePlaceholder")} *`}
-                              value={menuCheckoutForm.phone}
-                              readOnly
-                              className={totemKbField === "phone" ? "totem-kb-active-input" : ""}
-                              style={{ gridColumn: "1 / -1" }}
-                              onPointerDown={(e) => { e.preventDefault(); setTotemKbField("phone"); setTotemKbCaps(false); }}
-                            />
-                          )}
-                        </div>
-                        <label className="field-label" style={{ marginTop: "10px" }}>
-                          <span>{t("orderNotes")}</span>
-                          <textarea
-                            placeholder={t("orderNotesPlaceholder")}
-                            value={menuCheckoutForm.order_note}
-                            readOnly
-                            rows={2}
-                            className={totemKbField === "order_note" ? "totem-kb-active-input" : ""}
-                            onPointerDown={(e) => { e.preventDefault(); setTotemKbField("order_note"); setTotemKbCaps(false); }}
-                          />
-                        </label>
-                        {publicExcludedAllergens.length > 0 && (
-                          <div className="checkout-dish-allergens">
-                            <h4>{t("allergenPerDishTitle")}</h4>
-                            <p className="checkout-dish-allergens__lead muted">{t("allergenTapLead")}</p>
-                            {orderItemsList.map((item) => (
-                              <div key={item.id} className="dish-allergen-row">
-                                <span className="dish-allergen-row__name">{item.name}</span>
-                                <div className="dish-allergen-row__btns">
-                                  {publicExcludedAllergens.map((code) => {
-                                    const al = ALLERGEN_OPTIONS.find((a) => a.id === code);
-                                    const selected = (dishAllergenMap[item.id] ?? []).includes(code);
-                                    return (
-                                      <button
-                                        key={code}
-                                        type="button"
-                                        className={`dish-allergen-btn${selected ? " selected" : ""}`}
-                                        onPointerDown={(e) => {
-                                          e.preventDefault();
-                                          setDishAllergenMap((old) => {
-                                            const cur = old[item.id] ?? [];
-                                            const next = selected ? cur.filter((c) => c !== code) : [...cur, code];
-                                            return { ...old, [item.id]: next };
-                                          });
-                                        }}
-                                      >
-                                        {al?.icon_url ? <img src={al.icon_url} alt="" /> : <span>{code}</span>}
-                                        <small>{getAllergenDisplayTitle(code, uiLanguage)}</small>
-                                      </button>
-                                    );
-                                  })}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                        <button
-                          className="cta big"
-                          style={{ width: "100%", marginTop: "8px" }}
-                          disabled={saving || !menuCheckoutForm.first_name.trim() || !menuCheckoutForm.last_name.trim() || (totemPickupChoice === "later" && !menuCheckoutForm.phone.trim())}
-                          onClick={() => void submitTotemOrder()}
-                        >
-                          {saving ? t("sending") : t("sendOrder")}
-                        </button>
-                        {totemPickupChoice === "now" && (
-                          <button className="checkout-back-btn" onClick={() => setTotemPickupChoice(null)} disabled={saving}>
-                            {t("back")}
-                          </button>
-                        )}
-                      </>
-                    )}
-                  </div>
-                </>
-              )}
-            </article>
-          </div>
-        </section>
-      )}
+      {!loading && !error && (route === "/completa-ordine" || route === "/totem/completa-ordine") && isTotemLoggedIn && <TotemCheckoutPage />}
 
       {!loading && !error && route === "/completa-ordine" && !isTotemLoggedIn && <CheckoutPage />}
 
@@ -8228,63 +7729,7 @@ export default function App() {
         </footer>
       )}
       {/* Modal allergeni per piatto — ordine tavolo (z-index massimo, fuori da qualsiasi stacking context) */}
-      {isTableOrderMode && tableAllergenModalOpen && (
-        <div
-          className="overlay modal-center"
-          style={{ zIndex: 99999 } as React.CSSProperties}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <article className="info-modal admin-modal" style={{ maxWidth: 480, width: "92vw" } as React.CSSProperties}>
-            <button
-              type="button"
-              className="modal-close-btn"
-              onClick={() => setTableAllergenModalOpen(false)}
-              aria-label={t("close")}
-            >
-              <wa-icon name="xmark" variant="solid" aria-hidden="true"></wa-icon>
-            </button>
-            <h4>{t("allergenPerDishTitle")}</h4>
-            <p className="muted" style={{ marginBottom: 12 } as React.CSSProperties}>{t("allergenPerDishSub")}</p>
-            <div className="checkout-dish-allergens">
-              {orderItemsList.map((item) => (
-                <div key={item.id} className="dish-allergen-row">
-                  <span className="dish-allergen-row__name">{item.name}</span>
-                  <div className="dish-allergen-row__btns">
-                    {publicExcludedAllergens.map((code) => {
-                      const al = ALLERGEN_OPTIONS.find((a) => a.id === code);
-                      const selected = (dishAllergenMap[item.id] ?? []).includes(code);
-                      return (
-                        <button
-                          key={code}
-                          type="button"
-                          className={`dish-allergen-btn${selected ? " selected" : ""}`}
-                          onClick={() =>
-                            setDishAllergenMap((old) => {
-                              const prev = old[item.id] ?? [];
-                              const next = selected ? prev.filter((c) => c !== code) : [...prev, code];
-                              return { ...old, [item.id]: next };
-                            })
-                          }
-                        >
-                          {al?.icon_url ? <img src={al.icon_url} alt="" /> : <span>{code}</span>}
-                          <small>{getAllergenDisplayTitle(code, uiLanguage)}</small>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              ))}
-            </div>
-            <button
-              className="cta big"
-              style={{ marginTop: 20, width: "100%", display: "block" } as React.CSSProperties}
-              onClick={() => { setTableAllergenModalOpen(false); submitTableOrder(); }}
-            >
-              {t("sendOrder")}
-            </button>
-          </article>
-        </div>
-      )}
+      {isTableOrderMode && tableAllergenModalOpen && <TableAllergenModal />}
       {(tableValidating || publicActionPending) && (
         <div
           className={tableValidating ? "page-loading-overlay" : "page-loading-overlay action-pending-overlay"}
