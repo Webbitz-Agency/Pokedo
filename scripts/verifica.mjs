@@ -252,6 +252,63 @@ const FLUSSI = {
       await ctxMobile.close();
     }
   },
+  // Task 9: nella vetrina /amministrazione NON ha UI: deve solo reindirizzare
+  // al gestionale (VITE_POKEMANAGER_ORIGIN/login). Il gestionale è stubbato.
+  async adminRedirect(context) {
+    const page = await context.newPage();
+    await page.route("**://127.0.0.1:5174/**", (route) =>
+      route.fulfill({ contentType: "text/html", body: "<html><body>login gestionale (stub)</body></html>" })
+    );
+    await page.goto(URL_BASE + "/amministrazione", { waitUntil: "load", timeout: 30000 }).catch(() => {});
+    await page.waitForURL("**://127.0.0.1:5174/login**", { timeout: 15000 });
+    await page.close();
+  },
+
+  // Task 10a: accesso tavolo come da QR (tavolo 1 del DB locale), nome ospite,
+  // menù in modalità tavolo. La sessione la crea l'API locale (nessun ordine).
+  async tavolo(context) {
+    const page = await context.newPage();
+    await page.goto(URL_BASE + "/tavolo/1?code=61152", { waitUntil: "networkidle" });
+    await page.waitForTimeout(800);
+    const modale = page.locator(".table-guest-modal");
+    if (!(await modale.isVisible().catch(() => false))) throw new Error("modale ospiti tavolo non apparsa");
+    await modale.locator('input[placeholder="Il tuo nome"]').fill("Collaudo");
+    await modale.locator('button[type="submit"]').click();
+    await page.waitForTimeout(1000);
+    const badge = page.locator(".table-guest-badge, [class*='table-topbar']");
+    const menuVisibile = await page.locator(".menu-dishes-grid").first().isVisible().catch(() => false);
+    if (!menuVisibile && !(await badge.first().isVisible().catch(() => false))) {
+      throw new Error("menù in modalità tavolo non raggiunto dopo il nome ospite");
+    }
+    await page.close();
+  },
+
+  // Task 10b: totem — login con password di collaudo, poke costruito fino al
+  // riepilogo. NESSUN invio ordine.
+  async totem(context) {
+    const page = await context.newPage();
+    await page.goto(URL_BASE + "/totem", { waitUntil: "networkidle" });
+    await page.locator(".totem-login-input").fill("collaudo");
+    await page.locator(".totem-login-btn").click();
+    await page.waitForTimeout(1200);
+    if (!(await page.locator(".totem-category-sidebar").isVisible().catch(() => false))) {
+      throw new Error("login totem fallito (sidebar categorie non visibile)");
+    }
+    await navigaInApp(page, "/totem/crea-la-tua-poke");
+    await page.locator(".size-card-wrap--interactive").first().click();
+    await page.waitForTimeout(400);
+    const chip = page.locator(".option-chip:not(.disabled)").first();
+    await chip.click();
+    await page.waitForTimeout(300);
+    if (!(await chip.evaluate((el) => el.classList.contains("selected")))) {
+      throw new Error("opzione non selezionata nel builder totem");
+    }
+    // riepilogo pre-ordine del totem = barra notch con CTA "aggiungi all'ordine"
+    if (!(await page.locator(".poke-notch-bar").first().isVisible().catch(() => false))) {
+      throw new Error("barra riepilogo (notch) non visibile nel builder totem");
+    }
+    await page.close();
+  },
 };
 
 async function flussoCheckout(page) {
