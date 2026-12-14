@@ -1,0 +1,1399 @@
+/* ── Gallery v2 — doppio marquee infinito ───────────────────────── */
+.gallery-strip-v2 {
+  background: #fff;
+  overflow: hidden;
+  position: relative;
+}
+
+.gallery-strip-v2::before,
+.gallery-strip-v2::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: clamp(320px, 44vw, 700px);
+  aspect-ratio: 1 / 1;
+  height: auto;
+  pointer-events: none;
+  z-index: 2;
+  background-repeat: no-repeat;
+  background-size: contain;
+  margin: 0;
+  padding: 0;
+  display: none;
+}
+
+.gallery-strip-v2::before {
+  left: 0;
+  top: 0;
+  background-image: url("/immagini/decorazioni/decoTL.png");
+  background-position: left top;
+  opacity: 0.8;
+}
+
+.gallery-strip-v2::after {
+  right: 0;
+  top: 0;
+  background-image: url("/immagini/decorazioni/decoTR.png");
+  background-position: right top;
+  opacity: 0.8;
+}
+
+.gallery-strip-v2 > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Titolo sopra le decorazioni */
+.gallery-strip-v2 .gallery-header-row {
+  z-index: 3;
+}
+
+/* Marquee sotto le decorazioni */
+.gallery-strip-v2 .gallery-marquee-wrapper,
+.gallery-strip-v2 .gallery-strip-cta-wrap {
+  z-index: 1;
+}
+
+.gallery-strip-v2 .gallery-header-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.35rem;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-top: 0;
+  margin-bottom: 34px;
+  padding: 18px clamp(14px, 2.8vw, 28px) 16px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+}
+
+.gallery-strip-v2 .gallery-header-row .section-kicker {
+  margin: 0;
+}
+
+.gallery-strip-v2 .gallery-header-row h3 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 900;
+  font-family: var(--font-title);
+  color: #0f172a;
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+
+.gallery-strip-cta-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+  padding: 0 1rem 0.25rem;
+}
+
+.gallery-create-poke-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.15rem 2.85rem;
+  min-height: 58px;
+  font-family: var(--font-subtitle);
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  border-radius: 22px;
+  border: 3px solid #2563eb;
+  background: transparent;
+  color: #1d4ed8;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.38s ease,
+    border-color 0.38s ease,
+    box-shadow 0.38s ease;
+  box-shadow: 0 6px 22px rgba(15, 23, 42, 0.08);
+}
+
+.gallery-create-poke-btn-label {
+  position: relative;
+  z-index: 1;
+}
+
+.gallery-create-poke-btn:hover,
+.gallery-create-poke-btn:focus-visible {
+  color: #ffffff;
+  border-color: #3b82f6;
+  box-shadow: 0 14px 42px rgba(37, 99, 235, 0.28);
+}
+
+.gallery-create-poke-btn:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-create-poke-btn {
+    transition: color 0.2s linear, border-color 0.2s linear, box-shadow 0.2s linear;
+  }
+
+  .gallery-create-poke-btn:hover,
+  .gallery-create-poke-btn:focus-visible {
+    transform: none;
+  }
+}
+
+/* Wrapper con overflow hidden e sfumature laterali */
+.gallery-marquee-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+}
+
+/* Sfumature sinistra/destra */
+.gallery-fade-left,
+.gallery-fade-right {
+  display: none;
+}
+
+/* Track singola riga */
+.gallery-marquee-track {
+  overflow: hidden;
+  width: 100%;
+}
+
+/* Inner: flex con larghezza automatica (contenuto × 2 per il loop) */
+.gallery-marquee-inner {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+}
+
+/* Animazione riga 1: scorre da sinistra verso destra */
+.gallery-marquee-ltr {
+  animation: marquee-ltr 32s linear infinite;
+}
+
+/* Animazione riga 2: scorre da destra verso sinistra */
+.gallery-marquee-rtl {
+  animation: marquee-rtl 28s linear infinite;
+}
+
+@keyframes marquee-ltr {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes marquee-rtl {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+
+/* Item singola immagine */
+/* Reset stili default del <button>: l'item è un button per accessibilità
+   (apre il lightbox), ma deve sembrare una card. */
+.gallery-marquee-item {
+  flex: 0 0 auto;
+  width: 300px;
+  height: 210px;
+  border-radius: 16px;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  font: inherit;
+  color: inherit;
+  display: block;
+}
+
+.gallery-marquee-item:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.gallery-marquee-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.gallery-marquee-item:hover img,
+.gallery-marquee-item:focus-visible img {
+  transform: scale(1.06);
+}
+
+@media (max-width: 768px) {
+  .gallery-marquee-item {
+    width: 150px;
+    height: 110px;
+    border-radius: 12px;
+  }
+
+  .gallery-marquee-wrapper {
+    gap: 10px;
+  }
+
+  .gallery-marquee-inner {
+    gap: 10px;
+  }
+
+  .gallery-fade-left,
+  .gallery-fade-right {
+    width: 60px;
+  }
+}
+
+/* ── Lightbox galleria home ─────────────────────────────────────────────────
+   Aperto da `setGalleryLightboxSrc(url)` in App.tsx; chiusura via click sul
+   backdrop, ESC (gestito in useEffect) o pulsante X. */
+.gallery-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: rgba(2, 6, 23, 0.86);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 48px);
+  animation: fadeIn 0.18s ease;
+  cursor: zoom-out;
+}
+
+/* La figure si "stringe" alla dimensione effettiva dell'immagine
+   (width/height: auto sull'img + max-width/height su entrambi). Con il
+   flex-center sul `.gallery-lightbox` resta centrata orizzontalmente e
+   verticalmente sullo schermo. */
+.gallery-lightbox-figure {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  max-width: min(94vw, 1200px);
+  max-height: min(90vh, 900px);
+  cursor: default;
+}
+
+.gallery-lightbox-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(94vw, 1200px);
+  max-height: min(90vh, 900px);
+  border-radius: 14px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  animation: galleryLightboxIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes galleryLightboxIn {
+  from {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.gallery-lightbox-close {
+  position: absolute;
+  top: clamp(12px, 3vw, 24px);
+  right: clamp(12px, 3vw, 24px);
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.05rem;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.gallery-lightbox-close:hover,
+.gallery-lightbox-close:focus-visible {
+  background: rgba(255, 255, 255, 0.22);
+  transform: scale(1.05);
+  outline: none;
+}
+
+/* ── Final CTA full-bleed dark ──────────────────────────────────── */
+.final-cta-fullbleed {
+  background: #0f172a;
+  position: relative;
+  overflow: hidden;
+  padding: 100px 0;
+}
+
+.final-cta-fullbleed::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 20% 50%, rgba(37, 99, 235, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.final-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.final-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #f59e0b;
+  margin-bottom: 16px;
+}
+
+.final-headline {
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin: 0 0 16px;
+}
+
+.final-body {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.62);
+  line-height: 1.6;
+  max-width: 480px;
+  margin: 0;
+}
+
+.final-cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.menu-cta-outline-white {
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.82);
+  border-radius: 999px;
+  padding: 13px 30px;
+  font-size: 0.95rem;
+  font-family: var(--font-subtitle);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.menu-cta-outline-white:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #fff;
+}
+
+/* ── Menu dish cards (grid mode) ────────────────────────────────── */
+.menu-dishes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  padding: 8px 0 32px;
+}
+
+.menu-dish-item {
+  position: relative;
+  display: grid;
+  grid-template-rows: 60% 1fr auto;
+  grid-template-columns: 1fr;
+  height: clamp(360px, 32vw, 420px);
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 0;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.28s ease;
+  isolation: isolate;
+}
+
+.menu-dish-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+}
+
+.menu-dish-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  width: 100%;
+  background: #e2e8f0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  overflow: hidden;
+  display: block;
+  line-height: 0;
+  font-size: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: 0;
+  z-index: 1;
+}
+
+.menu-dish-filter-labels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0 0 3px;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.menu-dish-filter-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.menu-dish-filter-label--also {
+  font-size: 0.58rem;
+  font-weight: 800;
+  padding: 2px 5px;
+}
+
+.menu-dish-thumb-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 0;
+  transition: transform 0.4s ease;
+}
+
+.menu-dish-item:hover .menu-dish-thumb-img {
+  transform: scale(1.06);
+}
+
+.menu-dish-thumb-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: #dbeafe;
+  color: #93c5fd;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.menu-dish-content {
+  grid-row: 2 / 3;
+  grid-column: 1 / 2;
+  padding: 14px 18px 6px;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.menu-dish-title-row {
+  flex-shrink: 0;
+}
+
+.menu-dish-title-row h5 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px;
+  cursor: pointer;
+  line-height: 1.3;
+  transition: color 0.2s ease;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: break-word;
+}
+
+.menu-dish-title-row h5:hover {
+  color: #2563eb;
+}
+
+.menu-dish-content p {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  word-break: break-word;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* Quando il titolo è lungo (probabile 2 righe), riduciamo la descrizione a 1 riga
+   per evitare overflow verso il prezzo/bottone */
+.menu-dish-item--title-long .menu-dish-content p {
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+}
+
+.menu-dish-actions {
+  grid-row: 3 / 4;
+  grid-column: 1 / 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px 16px;
+  gap: 12px;
+}
+
+.menu-dish-price {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.dish-add-btn {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.dish-add-btn:hover {
+  background: #1d4ed8;
+  transform: scale(1.04);
+}
+
+/* ── Mobile / tablet: card piatti più compatte e content-driven ── */
+@media (max-width: 1024px) {
+  .menu-dish-item {
+    /* L'altezza si adatta al contenuto, niente spazio vuoto inutile */
+    height: auto;
+    min-height: 0;
+    grid-template-rows: auto auto auto;
+    /* Manteniamo il border-radius e l'ombra anche su mobile (le regole vecchie li azzeravano) */
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+  }
+
+  /* Su mobile la foto rientra nel grid flow (no absolute) e ha un aspect-ratio fisso */
+  .menu-dish-thumb {
+    position: relative;
+    grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 11;
+    /* Niente radius locale: ci pensa l'overflow:hidden della card a ritagliare */
+    border-radius: 0;
+  }
+
+  .menu-dish-thumb-img {
+    border-radius: 0;
+  }
+
+  .menu-dish-content {
+    padding: 10px 14px 2px;
+  }
+
+  .menu-dish-title-row h5 {
+    font-size: 0.92rem;
+    line-height: 1.25;
+    margin-bottom: 2px;
+  }
+
+  .menu-dish-content p {
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+
+  .menu-dish-actions {
+    padding: 6px 14px 10px;
+  }
+
+  .menu-dish-price {
+    font-size: 0.92rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .dish-add-btn {
+    padding: 5px 11px;
+    font-size: 0.7rem;
+    border-radius: 999px;
+  }
+}
+
+.dish-qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f1f5f9;
+  border-radius: 999px;
+  padding: 6px 16px;
+}
+
+.dish-qty-controls span {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+  min-width: 18px;
+  text-align: center;
+}
+
+.qty-text-action {
+  background: transparent;
+  border: none;
+  color: #2563eb;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  transition: color 0.15s ease;
+}
+
+.qty-text-action:hover {
+  color: #1d4ed8;
+}
+
+/* ── Dimensione poke — portrait cards, prezzo sopra il bordo ─── */
+.builder-size-cards {
+  /* max-content = una sola riga, gap uguale tra le card (no wrap 2+1) */
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  justify-content: center;
+  align-items: end;
+  column-gap: 50px;
+  row-gap: 28px;
+  margin-top: 4px;
+  width: auto;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+  padding-inline: clamp(12px, 3vw, 20px);
+}
+
+.size-card-wrap {
+  position: relative;
+  padding-top: 30px;
+  max-width: 100%;
+  justify-self: center;
+}
+
+/* Tier: larghezze fisse (evita che width:100% + fit-content schiatti small/medium) */
+.size-card-tier--small .size-card {
+  width: min(100%, 226px);
+  max-width: 226px;
+}
+
+.size-card-tier--medium .size-card {
+  width: min(100%, 261px);
+  max-width: 261px;
+}
+
+.size-card-tier--large .size-card {
+  width: min(100%, 290px);
+  max-width: 290px;
+}
+
+.size-card-move {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.22s ease;
+}
+
+.size-card-wrap--interactive:hover .size-card-move {
+  transform: translateY(-4px);
+}
+
+.size-card-wrap--interactive:active .size-card-move {
+  transform: translateY(-2px);
+}
+
+.size-card-wrap--interactive {
+  cursor: pointer;
+  outline: none;
+}
+
+.size-card-wrap--interactive:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 8px;
+  border-radius: 20px;
+}
+
+.size-card-wrap--interactive:focus-visible:not(:hover) .size-card-move {
+  transform: none;
+}
+
+.size-card-wrap--interactive:hover .size-card {
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+}
+
+.size-card-wrap--interactive:hover .size-card.selected .size-card-surface {
+  border-color: rgba(255, 255, 255, 1);
+}
+
+.size-card-wrap--interactive:hover .size-card.selected {
+  box-shadow:
+    0 0 0 4px rgba(147, 197, 253, 0.9),
+    0 0 0 11px rgba(37, 99, 235, 0.12),
+    0 18px 44px rgba(37, 99, 235, 0.35);
+}
+
+.size-card {
+  position: relative;
+  /* Fascia blu esterna, poi cornice bianca sul surface interno */
+  border-radius: 22px;
+  padding: 10px;
+  box-sizing: border-box;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  aspect-ratio: 4 / 4.35;
+  max-width: 290px;
+  margin: 0 auto;
+  width: 100%;
+  background: var(--poke-brand-gradient);
+  border: none;
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.24);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.22s ease;
+  pointer-events: none;
+}
+
+.size-card.selected {
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.82),
+    0 0 0 12px rgba(37, 99, 235, 0.16),
+    0 20px 46px rgba(37, 99, 235, 0.34);
+}
+
+.size-card-surface {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  background: var(--poke-brand-gradient);
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.size-card.selected .size-card-surface {
+  border-color: rgba(255, 255, 255, 1);
+}
+
+.size-card-head {
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.size-card-head .size-card-title {
+  margin: 0;
+  font-size: clamp(1.02rem, 2.45vw, 1.3rem);
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 999px;
+  padding: 8px 14px;
+  box-shadow:
+    0 8px 18px rgba(15, 23, 42, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  text-shadow: 0 2px 8px rgba(15, 23, 42, 0.28);
+}
+
+.size-card-photo-wrap {
+  position: absolute;
+  /* Centro verticale dell’immagine sul bordo superiore della card (metà sopra, metà sotto) */
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 96%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.size-card-photo-img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(320px, 43vh);
+  object-fit: contain;
+  filter: drop-shadow(0 12px 20px rgba(15, 23, 42, 0.3));
+}
+
+.size-card-photo-placeholder {
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  margin: 0;
+  opacity: 0.46;
+  background:
+    radial-gradient(circle at 38% 32%, rgba(255, 255, 255, 0.65), transparent 60%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.35));
+}
+
+.size-card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+  gap: 10px;
+  /* Solo contenuto più in basso: foto / cornice invariati */
+  padding-top: max(96px, calc(min(320px, 43vh) / 2 + 32px));
+  padding-inline: 14px;
+  padding-bottom: max(28px, calc(min(320px, 43vh) / 2 - 48px));
+  align-items: center;
+  min-height: 0;
+}
+
+.size-card-ingredients-text {
+  margin: 0;
+  font-size: clamp(0.8rem, 1.8vw, 0.9rem);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.93);
+  text-wrap: balance;
+}
+
+.size-card-price {
+  margin: 0;
+  color: #fff;
+  font-weight: 900;
+  font-size: clamp(1.22rem, 2.8vw, 1.56rem);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  font-family: var(--font-title);
+  text-shadow: 0 2px 8px rgba(15, 23, 42, 0.24);
+}
+
+.size-card .size-pick-btn {
+  margin-top: 0;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+  padding: 9px 20px !important;
+  font-size: 0.92rem !important;
+  width: auto;
+  align-self: center;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.2);
+}
+
+/* Tipografia proporzionata al tier così tutto resta dentro la card */
+/* Small/Medium: come Large (mezza immagine + offset sopra, mezza − offset sotto), con +32/−48 scalati sul rapporto cap immagine vs Large */
+.size-card-tier--small .size-card-content {
+  gap: 6px;
+  padding-inline: 10px;
+  padding-top: max(
+    80px,
+    calc(min(210px, 30vh) / 2 + 32px * min(210px, 30vh) / min(320px, 43vh) + 14px)
+  );
+  padding-bottom: max(
+    28px,
+    calc(min(210px, 30vh) / 2 - 48px * min(210px, 30vh) / min(320px, 43vh))
+  );
+}
+
+.size-card-tier--small .size-card-head .size-card-title {
+  font-size: clamp(0.72rem, 2.2vw, 0.88rem);
+  padding: 5px 10px;
+}
+
+.size-card-tier--small .size-card-ingredients-text {
+  font-size: clamp(0.62rem, 1.5vw, 0.74rem);
+  line-height: 1.28;
+}
+
+.size-card-tier--small .size-card-price {
+  font-size: clamp(0.86rem, 2.2vw, 1.05rem);
+}
+
+.size-card-tier--small .size-card-photo-img {
+  max-height: min(210px, 30vh);
+}
+
+.size-card-tier--small .size-card .size-pick-btn {
+  padding: 6px 13px !important;
+  font-size: 0.78rem !important;
+}
+
+.size-card-tier--medium .size-card-content {
+  gap: 8px;
+  padding-inline: 12px;
+  padding-top: max(
+    104px,
+    calc(min(265px, 36vh) / 2 + 32px * min(265px, 36vh) / min(320px, 43vh) + 12px)
+  );
+  padding-bottom: max(
+    28px,
+    calc(min(265px, 36vh) / 2 - 48px * min(265px, 36vh) / min(320px, 43vh))
+  );
+}
+
+.size-card-tier--medium .size-card-head .size-card-title {
+  font-size: clamp(0.88rem, 2.25vw, 1.06rem);
+  padding: 6px 12px;
+}
+
+.size-card-tier--medium .size-card-ingredients-text {
+  font-size: clamp(0.72rem, 1.62vw, 0.82rem);
+  line-height: 1.32;
+}
+
+.size-card-tier--medium .size-card-price {
+  font-size: clamp(1.04rem, 2.45vw, 1.3rem);
+}
+
+.size-card-tier--medium .size-card-photo-img {
+  max-height: min(265px, 36vh);
+}
+
+.size-card-tier--medium .size-card .size-pick-btn {
+  padding: 8px 16px !important;
+  font-size: 0.86rem !important;
+}
+
+.size-pick-btn {
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+}
+
+@media (max-width: 900px) {
+  .builder-size-cards {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    row-gap: 48px;
+  }
+}
+
+/* ── Topbar v2 — pill nav ───────────────────────────────────────── */
+.topbar {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(219, 234, 254, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.topbar-content {
+  min-height: 70px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.nav-link-btn {
+  border-radius: 12px !important;
+  padding: 8px 10px !important;
+  font-size: 0.97rem;
+  font-weight: 700;
+  font-family: var(--font-subtitle);
+  letter-spacing: 0.02em;
+  color: #334155;
+  background: transparent !important;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-link-btn::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 6px;
+  height: 2px;
+  border-radius: 999px;
+  background: #2563eb;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s ease;
+}
+
+.nav-link-btn:hover {
+  color: #0f172a;
+  transform: translateY(-1px);
+}
+
+.nav-link-btn:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-link-btn.active {
+  background: transparent !important;
+  color: #2563eb;
+}
+
+.nav-link-btn.active::after {
+  transform: scaleX(1);
+}
+
+.main-nav .cta {
+  position: relative;
+  overflow: visible;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 0.97rem;
+  font-weight: 800;
+  font-family: var(--font-subtitle);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  isolation: isolate;
+}
+
+/* ── Menu hero — bolder ─────────────────────────────────────────── */
+.menu-hero-content .section-kicker {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: #fde68a;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.menu-hero-content h2 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  margin-bottom: 16px;
+}
+
+/* ── Responsive — mobile ────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .about-manifesto-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about-split-v2 {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about-strip-v2 .about-image {
+    display: none;
+  }
+
+  .about-call-btn {
+    align-self: center;
+    margin-inline: auto;
+  }
+
+  .category-bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 180px;
+  }
+
+  .bento-card-1,
+  .bento-card-2,
+  .bento-card-3,
+  .bento-card-4,
+  .bento-card-5,
+  .bento-card-6 {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .bento-card-1 {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+
+  .featured-header-v2 {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .final-cta-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .final-cta-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat-item span {
+    display: none;
+  }
+
+  .hero-stat-item strong {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-home-carousel .hero-stats-strip {
+    display: none;
+  }
+
+  .hero-stats-inner {
+    min-height: 64px;
+  }
+
+  .hero-stat-divider {
+    display: none;
+  }
+
+  .category-bento-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 200px;
+  }
+
+  .bento-card-1,
+  .bento-card-2,
+  .bento-card-3,
+  .bento-card-4,
+  .bento-card-5,
+  .bento-card-6 {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .gallery-scroll-item {
+    width: 240px;
+    height: 220px;
+  }
+
+  .final-cta-fullbleed {
+    padding: 72px 0;
+  }
+
+  .final-cta-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .final-cta-actions .phone-cta,
+  .final-cta-actions .menu-cta-outline-white {
+    width: 100%;
+    text-align: center;
+  }
+
+  .menu-dishes-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+  }
+
+  .menu-dish-thumb {
+    height: 140px;
+  }
+
+  .main-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+}
+
+
+/* ── Home CTA: Blob button style ────────────────────────────────── */
+.home-blob-goo-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Bubble button: the BUTTON itself paints the visible border + white background
+   (`::before` / `::after` are kept hidden) so border and fill share the same box
+   and can never visually drift apart. The `__inner` overlay is just a clipped
+   container for the goo blobs. Color variants override `--blob-color`. */
+.home-blob-btn {
+  --blob-color: #0505a9;
+  --blob-text: #ffffff;
+  --blob-border-w: 2px;
+  z-index: 1;
+  position: relative;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--blob-color) !important;
+  font-weight: 800 !important;
+  background: #ffffff !important;
+  border: var(--blob-border-w) solid var(--blob-color) !important;
+  border-radius: 30px !important;
+  box-shadow: none !important;
+  /* `!important` to beat `.main-nav .cta { overflow: visible }` (higher
+     specificity but no !important) which otherwise lets the goo escape the
+     rounded corners on the header button only. */
+  overflow: hidden !important;
+  isolation: isolate;
+  transition: color 0.5s ease;
+}
+
+.home-blob-btn::before,
+.home-blob-btn::after {
+  display: none;
+}
+
+.home-blob-btn:hover,
+.home-blob-btn:focus-visible {
+  color: var(--blob-text) !important;
+  transform: none !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+.home-blob-btn__label {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.home-blob-btn__inner {
+  z-index: 0;
+  overflow: hidden;
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.home-blob-btn__blobs {
+  position: relative;
+  display: block;
+  height: 100%;
+  filter: url('#goo');
+}
+
+.home-blob-btn__blob {
+  position: absolute;
+  top: -15%;
+  width: 25%;
+  height: 130%;
+  background: var(--blob-color);
+  border-radius: 100%;
+  transform: translate3d(0, 150%, 0) scale(1.4);
+  transition: transform 0.45s;
+}
+
+.home-blob-btn__blob:nth-child(1) {
+  left: 0%;
+  transition-delay: 0s;
+}
+.home-blob-btn__blob:nth-child(2) {
+  left: 30%;
+  transition-delay: 0.08s;
+}
+.home-blob-btn__blob:nth-child(3) {
+  left: 60%;
+  transition-delay: 0.16s;
+}
+.home-blob-btn__blob:nth-child(4) {
+  left: 90%;
+  transition-delay: 0.24s;
+}
+
+.home-blob-btn:hover .home-blob-btn__blob,
+.home-blob-btn:focus-visible .home-blob-btn__blob {
+  transform: translateZ(0) scale(1.4);
+}
+
+.home-blob-btn.menu-cta-outline-white {
+  --blob-text: #ffffff;
+}
+
+/* Yellow color variant for bubble buttons (e.g. "Chiamaci" CTAs): override the
+   accent color so the border / text / goo fill render in amber instead of blue. */
+.home-blob-btn--yellow {
+  --blob-color: #f59e0b;
+  --blob-text: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .home-blob-btn {
+    border-radius: 22px !important;
+  }
+}
+

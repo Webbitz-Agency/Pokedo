@@ -1,0 +1,2376 @@
+/* ── Hero v2 ────────────────────────────────────────────────────── */
+.hero-home-v2 {
+  /* La topbar sticky è alta 70px: sottraiamo per avere la stats-strip
+     esattamente al bordo inferiore del viewport al caricamento pagina */
+  height: calc(100svh - 70px);
+  min-height: 500px;
+  position: relative;
+}
+
+/* Ensure hero overlay children are always visible (fade-up handles entrance) */
+.hero-home-v2 .hero-overlay > *.reveal-item {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+.hero-home-v2 .hero-shade {
+  background: linear-gradient(
+    165deg,
+    rgba(15, 23, 42, 0.62) 0%,
+    rgba(15, 23, 42, 0.28) 50%,
+    rgba(15, 23, 42, 0.72) 100%
+  );
+}
+
+.hero-eyebrow-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.hero-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f59e0b;
+  flex-shrink: 0;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(1.25); }
+}
+
+.hero-home-v2 .hero-overlay {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 120px;
+}
+
+.hero-home-v2 .hero-overlay h2 {
+  font-size: clamp(2.4rem, 7vw, 5.2rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  max-width: 720px;
+  margin-bottom: 18px;
+}
+
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.22rem);
+  opacity: 0.88;
+  max-width: 500px;
+  margin-bottom: 36px;
+  line-height: 1.6;
+}
+
+.hero-home-v2 .hero-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fde68a;
+  font-weight: 700;
+}
+
+/* Home hero — carosello a 2 slide */
+.hero-home-v2.hero-home-carousel {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-home-v2.hero-home-carousel .hero-carousel-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.hero-carousel-track {
+  display: flex;
+  width: 200%;
+  height: 100%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-carousel-track {
+    transition: none !important;
+  }
+}
+
+.hero-carousel-slide {
+  flex: 0 0 50%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-carousel-slide--split {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(260px, 40%) 1fr;
+  grid-template-rows: 1fr;
+  align-items: stretch;
+  min-height: 100%;
+  background: linear-gradient(
+    168deg,
+    #ffffff 0%,
+    #fbfcff 42%,
+    #f5f9ff 100%
+  );
+}
+
+/* Stessa grafica hero.svg, specchiata, molto grande da sinistra verso oltre il centro, opacità ~8% */
+.hero-slide-watermark {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: min(56vw, 980px);
+  min-width: 46vw;
+  height: 100%;
+  max-height: none;
+  pointer-events: none;
+  opacity: 0.08;
+}
+
+.hero-slide-watermark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  transform: scaleX(-1);
+}
+
+/* Wrapper "showcase" della pokè nella hero — slide 1 (desktop).
+   Posizionato a destra della hero, vincolato verticalmente nella stessa
+   "fascia di contenuto" del testo (top = padding-top di
+   .hero-slide-copy--split, bottom = padding-bottom che compensa stats-strip
+   e dots), così la bowl resta centrata verticalmente sull'asse del titolo a
+   sinistra. È più largo dell'SVG per ospitare un arco di etichette di fase
+   sul lato sinistro della bowl. */
+.hero-slide-center-photo {
+  position: absolute;
+  z-index: 2;
+  right: clamp(1rem, 3vw, 2.5rem);
+  top: clamp(1.25rem, 4vw, 3rem);
+  bottom: calc(110px + clamp(0.75rem, 2vw, 1.25rem));
+  display: block;
+  /* Showcase ben più ampio: in questo modo le etichette possono stare
+     nettamente sulla sinistra dell'SVG, senza coprirlo. */
+  width: clamp(460px, 48vw, 700px);
+  max-width: min(700px, 88vw);
+  pointer-events: none; /* puramente decorativo, niente click */
+}
+
+.hero-poke-showcase {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Specificità deliberatamente alta + !important sulle dimensioni: in passato
+   altre regole più generiche (es. selettori img discendenti, dimensioni
+   intrinseche del file SVG) hanno spinto questa bowl molto più grande del
+   previsto. Forziamo qui la grandezza definitiva, in modo che a parità di
+   viewport l'icona sia sempre piccola come deciso (≈40-60 px). */
+.hero-slide-center-photo .hero-poke-showcase img.hero-poke-svg,
+.hero-poke-svg {
+  display: block;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  /* Bowl molto piccola: serve più come "icona evocativa" accanto alle
+     scritte di fase che come visual principale (il visual è la grafica
+     hero.svg già presente sul lato destro, .hero-slide-visual). */
+  width: clamp(260px, 26vw, 420px) !important;
+  max-width: 420px !important;
+  height: auto !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  user-select: none;
+  -webkit-user-drag: none;
+  /* "Sfondo bianco di contorno" alla bowl: drop-shadow filter multipli con
+     blur 0 e piccoli offset in 8 direzioni → bordo bianco solido e netto
+     che segue il canale alpha dell'immagine (niente alone luminoso). */
+  filter:
+    drop-shadow(4px 0 0 #fff)
+    drop-shadow(-4px 0 0 #fff)
+    drop-shadow(0 4px 0 #fff)
+    drop-shadow(0 -4px 0 #fff)
+    drop-shadow(3px 3px 0 #fff)
+    drop-shadow(-3px 3px 0 #fff)
+    drop-shadow(3px -3px 0 #fff)
+    drop-shadow(-3px -3px 0 #fff);
+}
+
+/* Etichette delle fasi del poke disposte ad arco SUL LATO SINISTRO della
+   bowl (constellation half-circle). Lo stile è identico a
+   `.poke-label-pct` (sezione "La nostra filosofia"): font-title 900 con
+   letter-spacing -0.03em e colore = colore della fase. Niente pill, niente
+   bordo: solo testo grosso colorato. */
+/* Le etichette di fase sono pill "glass": sfondo bianco semi-trasparente +
+   backdrop-blur, bordo hairline + leggera ombra. Il colore distintivo della
+   fase (--phase-color) NON è più sul testo (per evitare l'effetto "scritte
+   colorate volanti" sul pattern azzurro): viene riusato come pallino accento
+   in `::before`. La scritta resta in un dark unico così il blocco si legge
+   come parte del design. */
+.hero-poke-phase-label {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 14px 7px 11px;
+  white-space: nowrap;
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: clamp(0.86rem, 1.18vw, 1.08rem);
+  line-height: 1;
+  letter-spacing: -0.012em;
+  color: #0f172a;
+  text-shadow: none;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 999px;
+  box-shadow:
+    0 8px 22px rgba(15, 23, 42, 0.10),
+    0 1px 0 rgba(255, 255, 255, 0.6) inset;
+
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+/* Pallino colorato che richiama la fase: piccolo `::before` rotondo con il
+   colore della fase + alone bianco per stacco contro il pattern. */
+.hero-poke-phase-label::before {
+  content: "";
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--phase-color, #1e3a8a);
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.85),
+    0 0 0 3px var(--phase-color, transparent);
+  /* Il bordo esterno con --phase-color "raddoppia" l'accento: un punto colorato
+     con anello bianco e ulteriore micro-bordo del colore stesso, così resta
+     distinguibile anche da molto piccolo. */
+}
+
+.hero-poke-phase-label.is-revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Posizionamento ad arco sul lato sinistro della bowl.
+   Ancoriamo le etichette dal bordo SINISTRO del showcase (`left:`) così
+   restano sempre nettamente lontane dalla bowl che è ancorata a destra
+   (`right: 0`). L'arco bulges verso sinistra (concavo verso la bowl):
+   - top/bottom (base, crunchy) sono più centrali (left ~22%)
+   - mid-up/mid-down (proteine, salse) più a sinistra (left ~6%)
+   - centro (green) all'estremità sinistra (left 0). */
+.hero-poke-phase-label--base {
+  /* alto (≈ ore 11) */
+  top: 4%;
+  left: 22%;
+}
+
+.hero-poke-phase-label--proteine {
+  /* alto-sinistra (≈ ore 10) */
+  top: 24%;
+  left: 6%;
+}
+
+.hero-poke-phase-label--green {
+  /* a sinistra, asse Y della bowl (≈ ore 9) — estremo sinistro dell'arco */
+  top: 50%;
+  left: 0;
+  transform: translate(-14px, -50%);
+}
+
+.hero-poke-phase-label--green.is-revealed {
+  transform: translate(0, -50%);
+}
+
+.hero-poke-phase-label--salse {
+  /* basso-sinistra (≈ ore 8) */
+  top: 70%;
+  left: 6%;
+}
+
+.hero-poke-phase-label--crunchy {
+  /* basso (≈ ore 7) */
+  bottom: 4%;
+  left: 22%;
+}
+
+/* Palette coerente con .poke-story-label / pokeStorySegments della sezione
+   "La nostra filosofia": Base (blu), Proteine (arancio), Green (verde),
+   Crunchy (rosso). Per la fase "Salse" — assente in poke-story — uso un
+   rosa che si differenzia dal rosso del Crunchy. */
+.hero-poke-phase-label--base    { --phase-color: #2563eb; }
+.hero-poke-phase-label--proteine{ --phase-color: #f59e0b; }
+.hero-poke-phase-label--green   { --phase-color: #22c55e; }
+.hero-poke-phase-label--salse   { --phase-color: #ec4899; }
+.hero-poke-phase-label--crunchy { --phase-color: #ef4444; }
+
+/* ── Trail curvo che collega i pallini delle label ──────────────────────────
+   SVG inline in `.hero-poke-showcase` con UN SOLO `<path>` continuo: un
+   unico arco di circonferenza (comando SVG `A`) che passa quasi
+   esattamente attraverso i 5 dot. L'arco è una curva singola → niente
+   tangent break tra segmenti come avveniva con le 4 Q concatenate, e
+   visivamente la linea appare come un pezzo continuo di "semicirconferenza"
+   (con `preserveAspectRatio="none"` viene leggermente stirata in ellisse
+   per mappare le stesse % delle label). Lo stroke è in tinta unita con il
+   blu istituzionale del titolo della hero (`--hero-graphic-blue` =
+   #1e3a8a), per integrarsi naturalmente con la grafica intorno.
+
+   Animazione di tracciamento: `stroke-dasharray` e `stroke-dashoffset`
+   sono settati da JS in `App.tsx` (vedi `heroTrailLength`,
+   `heroTrailProgress`). La transizione CSS lineare di `stroke-dashoffset`
+   interpola fra valori contigui, dando il "disegno fluido" come nella
+   sezione poke-story, ma qui senza scroll: è guidato dal timer interno
+   `heroPhaseRevealStep`. */
+.hero-poke-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* z-index 2: sotto le label glass (3) e sopra la bowl (1). */
+  z-index: 2;
+  overflow: visible;
+}
+
+.hero-poke-trail-path {
+  fill: none;
+  /* Tinta unita = blu istituzionale del titolo (--hero-graphic-blue,
+     #1e3a8a). Cosi la linea si integra con la grafica del kicker
+     "Pokedo" e del lead "Pokè fresca a San Miniato..." senza
+     appesantire la composizione con altri colori. */
+  stroke: var(--hero-graphic-blue, #1e3a8a);
+  /* Stroke più spesso del solito: con preserveAspectRatio="none" lo
+     stroke viene stretchato col container (non usiamo
+     `vector-effect: non-scaling-stroke` perché creava discrepanza fra
+     dasharray in screen-pixel e getTotalLength() in user-unit, e
+     spezzava la linea in segmenti ripetuti). 3.5 user-units → al
+     rendering effettivo ~10-14px di tratto, ben visibile. */
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  /* `stroke-dasharray` e `stroke-dashoffset` sono settati inline da JS:
+     dasharray = lunghezza esatta del path, dashoffset varia da `length`
+     (linea invisibile) a 0 (linea piena) seguendo `heroTrailProgress`.
+     NIENTE transition CSS: il valore viene aggiornato ad ogni frame
+     da `requestAnimationFrame` (~60Hz) e una transition aggiungerebbe
+     un lag che scollerebbe la testa della linea dal trigger di reveal
+     delle label. Il jump istantaneo a fine ciclo (cycle wrap) crea un
+     reset percepibile ma desiderato (la linea "scompare" e ricomincia
+     dal pallino base). */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Niente animazioni: tutte le etichette appaiono immediatamente */
+  .hero-poke-phase-label {
+    transition: none !important;
+  }
+}
+
+.hero-slide-copy--split {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: clamp(1.25rem, 4vw, 3rem);
+  /* Compensiamo l'altezza della stats-strip in basso (~110px) e dei dots
+     per avere il blocco testo+CTA realmente al centro visivo della hero,
+     coerentemente con .hero-carousel-bleed-inner--mirror della slide 2. */
+  padding-bottom: calc(110px + clamp(0.75rem, 2vw, 1.25rem));
+  padding-left: clamp(1.25rem, 3vw, 2.75rem);
+  padding-right: clamp(1.25rem, 3vw, 2.75rem);
+  position: relative;
+  z-index: 3;
+  background: transparent;
+}
+
+.hero-carousel-lead {
+  margin: 0 0 clamp(0.75rem, 1.5vw, 1rem);
+  max-width: min(42rem, 92vw);
+  text-wrap: balance;
+  font-size: clamp(2.85rem, 7vw, 5.1rem);
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--hero-graphic-blue);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.hero-carousel-slide1-sub {
+  margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+  max-width: min(34rem, 90vw);
+  font-size: clamp(0.98rem, 1.7vw, 1.18rem);
+  line-height: 1.55;
+  font-weight: 400;
+  color: rgba(30, 58, 138, 0.82);
+}
+
+.hero-slide-visual {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  width: min(34vw, 520px);
+  height: 100%;
+  min-height: 0;
+  justify-self: end;
+  align-self: stretch;
+  overflow: hidden;
+  background: transparent;
+  /* Stesso "peso visivo" del watermark a sinistra (.hero-slide-watermark
+     è 0.08): così il pattern a squame sul lato destro non sovrasta più la
+     bowl + le scritte di fase. */
+  
+}
+
+.hero-slide-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
+  display: block;
+  padding: 0;
+  margin: 0;
+}
+
+.hero-carousel-cta {
+  font-family: var(--font-subtitle);
+  padding: 16px 34px;
+  border-radius: 999px;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 16px 40px rgba(37, 99, 235, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+}
+
+.hero-carousel-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 20px 44px rgba(37, 99, 235, 0.48),
+    0 0 0 1px rgba(255, 255, 255, 0.16) inset;
+}
+
+.hero-carousel-cta.hero-carousel-cta--menu {
+  background: linear-gradient(180deg, #fbbf24, #f59e0b);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.38);
+  box-shadow:
+    0 16px 40px rgba(245, 158, 11, 0.48),
+    0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+}
+
+.hero-carousel-cta.hero-carousel-cta--menu:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 20px 44px rgba(245, 158, 11, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+}
+
+.hero-carousel-slide--bleed {
+  background: #0f172a;
+}
+
+.hero-carousel-bleed-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-carousel-bleed-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.2) 0%,
+    rgba(15, 23, 42, 0.55) 45%,
+    rgba(15, 23, 42, 0.88) 100%
+  );
+}
+
+.hero-carousel-bleed-inner {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 14px;
+  padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem) calc(110px + clamp(0.75rem, 2vw, 1.25rem));
+  max-width: min(1220px, calc(100vw - 32px));
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Slide 2: stessi font/dimensioni/asse Y della slide 1, specchiato a destra */
+.hero-carousel-bleed-inner--mirror {
+  justify-content: center;
+  align-items: flex-end;
+  text-align: right;
+  gap: 0;
+  /* Stesso inset della slide 1 (.hero-slide-copy--split), a tutta larghezza (niente max-width centrato) */
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding-top: clamp(1.25rem, 4vw, 3rem);
+  padding-bottom: calc(110px + clamp(0.75rem, 2vw, 1.25rem));
+  padding-left: clamp(1.25rem, 3vw, 2.75rem);
+  padding-right: clamp(1.25rem, 3vw, 2.75rem);
+}
+
+.hero-carousel-slide2-lead {
+  margin: 0 0 clamp(0.75rem, 1.5vw, 1rem);
+  max-width: min(58rem, calc(100vw - 2 * clamp(1.25rem, 3vw, 2.75rem)));
+  text-wrap: balance;
+  font-size: clamp(2.85rem, 7vw, 5.1rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-shadow: 0 2px 28px rgba(0, 0, 0, 0.45);
+}
+
+.hero-carousel-slide2-sub {
+  margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+  max-width: min(48rem, calc(100vw - 2 * clamp(1.25rem, 3vw, 2.75rem)));
+  margin-left: auto;
+  font-size: clamp(0.98rem, 1.7vw, 1.18rem);
+  line-height: 1.55;
+  font-weight: 400;
+  color: rgba(248, 250, 252, 0.92);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+
+.hero-carousel-dots {
+  position: absolute;
+  left: 50%;
+  bottom: calc(82px + 14px);
+  transform: translateX(-50%);
+  z-index: 14;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.hero-carousel-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-home-carousel .hero-carousel-dot {
+  border-color: rgba(30, 58, 138, 0.35);
+}
+
+.hero-carousel-dot.is-active {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  transform: scale(1.15);
+}
+
+.hero-carousel-dot:focus-visible {
+  outline: 2px solid #fde68a;
+  outline-offset: 3px;
+}
+
+.hero-home-carousel .hero-carousel-dot:focus-visible {
+  outline-color: var(--hero-graphic-blue);
+}
+
+@media (max-width: 720px) {
+  .hero-carousel-slide--split {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+  }
+
+  .hero-slide-copy--split {
+    grid-column: 1;
+    grid-row: 1;
+    align-items: center;
+    text-align: center;
+    /* Stesso inset verticale di .hero-carousel-bleed-inner--mirror (slide 2)
+       così su mobile entrambe le slide hanno il blocco testo alla stessa altezza. */
+    padding-top: clamp(1.25rem, 4vw, 3rem);
+    padding-bottom: calc(110px + clamp(0.75rem, 2vw, 1.25rem));
+    padding-left: clamp(1.25rem, 3vw, 2.75rem);
+    padding-right: clamp(1.25rem, 3vw, 2.75rem);
+  }
+
+  .hero-slide-visual {
+    display: none;
+  }
+
+  .hero-slide-watermark {
+    --hero-side-graphic-bleed: clamp(80px, 18vw, 180px);
+    top: 0;
+    bottom: 0;
+    transform: none;
+    min-width: 0;
+    left: calc(-1 * var(--hero-side-graphic-bleed));
+    width: clamp(420px, 130vw, 860px);
+    height: 100%;
+    max-height: none;
+    opacity: 0.07;
+  }
+
+  .hero-slide-center-photo {
+    display: none;
+  }
+
+  .hero-carousel-lead {
+    max-width: 100%;
+    font-size: clamp(2.75rem, 9.5vw, 3.5rem);
+  }
+
+  .hero-carousel-slide1-sub {
+    max-width: 100%;
+  }
+
+  .hero-carousel-bleed-inner--mirror {
+    align-items: center;
+    text-align: center;
+    padding-left: clamp(1.25rem, 3vw, 2.75rem);
+    padding-right: clamp(1.25rem, 3vw, 2.75rem);
+    padding-top: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .hero-carousel-slide2-lead {
+    max-width: 100%;
+    font-size: clamp(2.75rem, 9.5vw, 3.5rem);
+  }
+
+  .hero-carousel-slide2-sub {
+    max-width: 100%;
+    margin-left: 0;
+  }
+
+  .hero-carousel-cta {
+    align-self: center;
+  }
+
+  .hero-slide-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right center;
+    padding: 0.45rem 0.45rem 0.45rem 0.4rem;
+  }
+
+  .hero-carousel-dots {
+    bottom: calc(82px + 10px);
+  }
+}
+
+/* Hero stats strip */
+.hero-stats-strip {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.hero-stats-inner {
+  display: flex;
+  align-items: stretch;
+  min-height: 82px;
+}
+
+.hero-stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  padding: 16px 12px;
+  text-align: center;
+}
+
+.hero-stat-item strong {
+  font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.hero-stat-item span {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.72);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+}
+
+.hero-stat-divider {
+  width: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  align-self: stretch;
+  margin: 14px 0;
+}
+
+/* Hero home chiaro: barra stats + indicatori leggibili */
+.hero-home-carousel .hero-stats-strip {
+  background: rgba(255, 255, 255, 0.62);
+  border-top: 1px solid rgba(37, 99, 235, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.hero-home-carousel .hero-stat-item strong {
+  color: var(--hero-graphic-blue);
+  font-family: var(--font-title);
+}
+
+.hero-home-carousel .hero-stat-item span {
+  color: rgba(30, 58, 138, 0.78);
+  font-family: var(--font-subtitle);
+}
+
+.hero-home-carousel .hero-stat-divider {
+  background: rgba(37, 99, 235, 0.18);
+}
+
+/* ── About v2 ───────────────────────────────────────────────────── */
+.about-strip-v2 {
+  background: #fff;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Quattro “file” di pesci (AboutFishLanes.tsx): scroll → moto lungo X, direzioni alternate */
+.about-fish-lanes {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.about-fish-lane {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.about-fish-lane-track {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  width: max-content;
+  will-change: transform;
+  opacity: 0.3;
+}
+
+.about-fish-lane-img {
+  width: clamp(94px, 16vw, 146px);
+  height: auto;
+  flex-shrink: 0;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(37, 99, 235, 0.12));
+}
+
+.about-fish-lane--left .about-fish-lane-img {
+  transform: scaleX(-1);
+}
+
+/* ── Variante densa (mobile, sezione categorie) ─────────────────────────────
+   Stessa dimensione, gap e opacità della sezione About: cambia solo la quantità
+   di file (impostata da `<AboutFishLanes lanes={...}>`) e l'allineamento
+   verticale. `flex-start` "tira" la prima fila al bordo superiore della sezione
+   così i pesci si vedono già dietro la banda titolo, e le file successive
+   restano spaziate uniformemente lungo l'altezza. */
+.about-fish-lanes--dense .about-fish-lane {
+  align-items: flex-start;
+}
+
+.about-strip.about-strip-v2 .container {
+  position: relative;
+  z-index: 2;
+}
+
+.about-strip-v2 .about-image {
+  position: relative;
+  z-index: 3;
+}
+
+.about-strip-v2 .about-text {
+  position: relative;
+  z-index: 2;
+}
+
+.about-manifesto-band {
+  background: #0f172a;
+  padding: 80px 0 72px;
+}
+
+.about-manifesto-inner {
+  width: min(1220px, calc(100vw - 32px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.about-manifesto-text {
+  padding-top: 4px;
+}
+
+.about-kicker-light {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #f59e0b;
+  margin-bottom: 16px;
+}
+
+.about-manifesto-headline {
+  font-size: clamp(1.9rem, 4vw, 3.2rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.about-numbers-row {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.about-number-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.about-number-card:hover {
+  background: rgba(37, 99, 235, 0.18);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+.about-number-card strong {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 900;
+  color: #f59e0b;
+  line-height: 1;
+  min-width: 72px;
+  text-align: center;
+  letter-spacing: -0.03em;
+}
+
+.about-number-card span {
+  font-size: 0.93rem;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.45;
+}
+
+.about-split-v2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+/* ── Poke Story sticky-scroll section ───────────────────────────── */
+.poke-story-section {
+  position: relative;
+  min-height: 380vh;
+  background: var(--color-bg);
+  /* NO overflow set here — any overflow value breaks position:sticky on Safari */
+}
+
+/* Hero side graphics: full-height, edge-to-edge, opacity < 10% */
+.poke-story-sticky {
+  z-index: 1;
+}
+
+/* Sticky panel — title near top, circle fills remaining space */
+.poke-story-sticky {
+  position: sticky;
+  top: 70px;
+  height: calc(100svh - 70px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0 1rem 0.5rem;
+  /* NO overflow:clip here — it was clipping the ring on smaller viewports */
+}
+
+/* Hero side graphics attaccate al pannello sticky: restano fisse finche termina la section */
+.poke-story-sticky::before,
+.poke-story-sticky::after {
+  --poke-story-side-graphic-w: clamp(210px, 24vw, 460px);
+  --poke-story-side-graphic-bleed: clamp(56px, 7vw, 130px);
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--poke-story-side-graphic-w) + var(--poke-story-side-graphic-bleed));
+  background: url("/immagini/decorazioni/hero.svg") center center / auto 100% no-repeat;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.poke-story-sticky::before {
+  left: calc(-1 * var(--poke-story-side-graphic-bleed));
+  transform: scaleX(-1);
+}
+
+.poke-story-sticky::after {
+  right: calc(-1 * var(--poke-story-side-graphic-bleed));
+}
+
+.poke-story-sticky > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Text block */
+.poke-story-text-block {
+  text-align: center;
+  max-width: none;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 16px clamp(14px, 2.8vw, 28px) 14px;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+}
+
+.poke-story-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  margin: 0 0 0.35rem;
+  font-family: var(--font-subtitle);
+}
+
+.poke-story-headline {
+  font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+  font-weight: 900;
+  color: var(--color-text-dark);
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* 3-column visual grid: left labels | circle | right labels */
+.poke-story-visual {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0 2.5rem;
+  width: 100%;
+  max-width: 1100px;
+  flex: 1;
+}
+
+/* Ring wrap — responsive: never taller than ~60% of available sticky height */
+.poke-story-ring-wrap {
+  position: relative;
+  width:  clamp(280px, min(560px, calc(100svh - 260px)), 560px);
+  height: clamp(280px, min(560px, calc(100svh - 260px)), 560px);
+  flex-shrink: 0;
+  justify-self: center;
+}
+
+.poke-story-ring-and-mobile-cards {
+  display: contents;
+}
+
+.poke-story-mobile-cards {
+  display: none;
+}
+
+/* Area cliccabile + foto (stesso inset del cerchio interno all’anello SVG) */
+.poke-story-circle-hit {
+  position: absolute;
+  inset: 45px;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  z-index: 0;
+}
+
+.poke-story-circle-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  mix-blend-mode: multiply;
+  transition: filter 0.38s ease;
+}
+
+/* Hover / focus / tap: foto sfocata + overlay vetro con CTA */
+.poke-story-circle-hit:hover .poke-story-circle-bg,
+.poke-story-circle-hit:focus-visible .poke-story-circle-bg,
+.poke-story-circle-hit:active .poke-story-circle-bg {
+  filter: blur(11px);
+}
+
+.poke-story-circle-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.65rem, 3vw, 1.25rem);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.38s ease;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.12);
+}
+
+.poke-story-circle-hit:hover .poke-story-circle-glass,
+.poke-story-circle-hit:focus-visible .poke-story-circle-glass,
+.poke-story-circle-hit:active .poke-story-circle-glass {
+  opacity: 1;
+}
+
+.poke-story-circle-glass-label {
+  font-family: var(--font-subtitle);
+  font-size: clamp(2rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  line-height: 1.35;
+  max-width: 78%;
+  text-shadow:
+    0 0 18px rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+.poke-story-circle-hit:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poke-story-circle-bg {
+    transition: filter 0.15s linear;
+  }
+
+  .poke-story-circle-glass {
+    transition: opacity 0.15s linear;
+  }
+}
+
+.poke-story-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Labels — shared */
+.poke-story-labels {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 1.5rem;
+  align-self: stretch;
+}
+
+.poke-story-labels-left {
+  align-items: flex-end;  /* text aligns right toward the circle */
+}
+
+.poke-story-labels-right {
+  align-items: flex-start; /* text aligns left toward the circle */
+}
+
+.poke-story-label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  position: relative;
+}
+
+/* Sliding line — left labels: enters from off-screen LEFT → slides right into position */
+.poke-story-labels-left .poke-story-label::before {
+  content: '';
+  position: absolute;
+  right: calc(100% + 1.4rem);
+  top: 0.85rem;
+  height: 10px;
+  width: 60vw;
+  border-radius: 6px;
+  background: var(--label-color, currentColor);
+  transform: translateX(-100vw); /* starts fully off-screen left */
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+.poke-story-labels-left .poke-story-label.is-label-visible::before {
+  transform: translateX(0); /* slides in to position */
+}
+
+/* Sliding line — right labels: enters from off-screen RIGHT → slides left into position */
+.poke-story-labels-right .poke-story-label::after {
+  content: '';
+  position: absolute;
+  left: calc(100% + 1.4rem);
+  top: 0.85rem;
+  height: 10px;
+  width: 60vw;
+  border-radius: 6px;
+  background: var(--label-color, currentColor);
+  transform: translateX(100vw); /* starts fully off-screen right */
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+.poke-story-labels-right .poke-story-label.is-label-visible::after {
+  transform: translateX(0); /* slides in to position */
+}
+
+.poke-label-pct {
+  display: block;
+  font-size: clamp(2.2rem, 3.5vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-family: var(--font-title);
+}
+
+/* name inside pct inherits size/weight/color */
+.poke-label-pct em {
+  font-style: normal;
+  font-family: var(--font-title);
+}
+
+.poke-label-text span:not(.poke-label-pct) {
+  display: block;
+  font-size: clamp(0.85rem, 1vw, 1rem);
+  color: var(--color-text-muted);
+  margin-top: 4px;
+  line-height: 1.4;
+  font-family: var(--font-subtitle);
+}
+
+.poke-story-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.poke-story-modal-card {
+  width: min(460px, calc(100vw - 32px));
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.3);
+  padding: 18px 18px 16px;
+  position: relative;
+}
+
+.poke-story-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.poke-story-modal-kicker {
+  margin: 0 0 8px;
+  font-family: var(--font-subtitle);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.poke-story-modal-card h4 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  color: #0f172a;
+  font-family: var(--font-subtitle);
+}
+
+.poke-story-modal-card p {
+  margin: 0;
+  color: #334155;
+  line-height: 1.55;
+}
+
+.poke-story-mobile-hint {
+  display: none;
+}
+
+/* Left labels: DOM order is [poke-label-text][poke-label-dot]
+   → normal row = text on left, dot on right ✓ */
+.poke-story-labels-left .poke-story-label {
+  flex-direction: row;
+}
+
+.poke-story-labels-left .poke-label-text {
+  text-align: right;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .poke-story-sticky::before {
+    display: none;
+  }
+
+  .poke-story-sticky::after {
+    --poke-story-side-graphic-w: clamp(420px, 130vw, 860px);
+    --poke-story-side-graphic-bleed: clamp(80px, 18vw, 180px);
+    top: 0;
+    bottom: auto;
+    height: 100svh;
+    right: calc(-1 * var(--poke-story-side-graphic-bleed));
+    background-position: right center;
+    background-size: auto 100%;
+    opacity: 0.11;
+  }
+
+  .poke-story-section {
+    min-height: 250vh;
+  }
+  .poke-story-sticky {
+    padding: 0 0.75rem 0.75rem;
+    gap: 0.7rem;
+  }
+  .poke-story-headline {
+    font-size: clamp(1.4rem, 6vw, 2rem);
+    white-space: normal;
+  }
+  .poke-story-visual {
+    grid-template-columns: 1fr;
+    grid-template-rows: max-content;
+    gap: 0.6rem;
+    justify-items: center;
+  }
+  .poke-story-labels {
+    display: none;
+  }
+  .poke-story-ring-and-mobile-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+    width: 100%;
+  }
+  .poke-story-mobile-cards {
+    width: min(420px, calc(100vw - 28px));
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .poke-story-mobile-card {
+    position: relative;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.26);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+      0 12px 24px rgba(15, 23, 42, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    min-height: 86px;
+    padding: 11px 12px 10px;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(10px) scale(0.98);
+    transition:
+      opacity 0.38s ease,
+      transform 0.38s ease,
+      border-color 0.2s ease,
+      visibility 0s linear 0.38s;
+  }
+  .poke-story-mobile-card.is-label-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    transition-delay: 0s, 0s, 0s, 0s;
+  }
+  .poke-story-mobile-card::before {
+    display: none;
+  }
+  .poke-story-mobile-card-info {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    color: rgba(51, 65, 85, 0.82);
+    font-size: 0.75rem;
+  }
+  .poke-story-mobile-card-pct {
+    display: block;
+    margin-top: 12px;
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: var(--mobile-card-accent, #2563eb);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-family: var(--font-title);
+  }
+  .poke-story-mobile-card-name {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.86rem;
+    font-family: var(--font-title);
+    color: #0f172a;
+    font-weight: 700;
+  }
+  .poke-story-labels {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 1.5rem;
+    align-self: auto;
+  }
+  .poke-story-labels-left,
+  .poke-story-labels-right {
+    align-items: flex-start;
+  }
+  .poke-story-labels-left .poke-story-label {
+    flex-direction: row;
+  }
+  .poke-story-labels-left .poke-label-text {
+    text-align: left;
+  }
+  .poke-story-ring-wrap {
+    /* on mobile use clamp so it doesn't overflow the sticky viewport */
+    width:  clamp(220px, 70vw, 320px);
+    height: clamp(220px, 70vw, 320px);
+    margin-top: 3.5rem;
+  }
+  .poke-story-circle-hit {
+    inset: 32px;
+  }
+  .poke-story-mobile-hint {
+    display: block;
+    margin: 0.15rem 0 0;
+    text-align: center;
+    font-family: var(--font-subtitle);
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+    color: #1e3a8a;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  /* hide sliding lines on mobile */
+  .poke-story-labels-left .poke-story-label::before,
+  .poke-story-labels-right .poke-story-label::after {
+    display: none;
+  }
+}
+
+/* ── Category stacked / perspective grid ───────────────────────── */
+.category-stack-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  perspective: 900px;
+  perspective-origin: 50% 40%;
+  padding: 1rem 0 2rem;
+}
+
+.category-stack-card {
+  position: relative;
+  width: 200px;
+  flex-shrink: 0;
+  aspect-ratio: 3 / 4;
+  margin-right: -28px; /* overlap */
+  margin-bottom: 2.5rem;
+  border-radius: 14px;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease,
+              z-index 0s 0s;
+  box-shadow: 4px 6px 20px rgba(0,0,0,0.28);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+  overflow: hidden;
+}
+/* tilt variants — slight fan effect */
+.stack-tilt-1 { transform: rotate(-3deg)   rotateY(4deg); }
+.stack-tilt-2 { transform: rotate(-1deg)   rotateY(2deg); }
+.stack-tilt-3 { transform: rotate(0.5deg)  rotateY(-1deg); }
+.stack-tilt-4 { transform: rotate(2deg)    rotateY(-3deg); }
+.stack-tilt-5 { transform: rotate(3.5deg)  rotateY(-5deg); }
+
+.category-stack-card:hover {
+  transform: rotate(0deg) rotateY(0deg) translateY(-14px) scale(1.06) !important;
+  box-shadow: 8px 24px 48px rgba(0,0,0,0.38);
+  z-index: 50 !important;
+}
+.category-stack-card:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.stack-card-num {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.6);
+}
+
+.stack-card-body h4 {
+  font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 0.3rem;
+  line-height: 1.2;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.stack-card-body small {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.65);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 768px) {
+  .category-stack-card {
+    width: 150px;
+    margin-right: -18px;
+  }
+  .stack-tilt-1, .stack-tilt-2, .stack-tilt-3,
+  .stack-tilt-4, .stack-tilt-5 {
+    transform: rotate(0deg);
+  }
+}
+
+/* ── Featured menu flat colored grid ───────────────────────────── */
+.category-flat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.1rem;
+}
+
+.category-flat-card {
+  position: relative;
+  border-radius: 18px;
+  aspect-ratio: 3 / 4;
+  padding: 1.4rem 1.2rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s ease;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+}
+.category-flat-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg,
+    rgba(255,255,255,0.14) 0%,
+    rgba(255,255,255,0) 60%);
+  pointer-events: none;
+}
+.category-flat-card:hover {
+  transform: translateY(-8px) scale(1.025);
+  box-shadow: 0 20px 48px rgba(0,0,0,0.22);
+}
+.category-flat-card:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.flat-card-num {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: rgba(255,255,255,0.65);
+  text-transform: uppercase;
+}
+
+.flat-card-name {
+  font-size: clamp(1.25rem, 2vw, 1.8rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.flat-card-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.72);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 640px) {
+  .category-flat-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+/* ── Featured menu bento grid (legacy, kept for possible reuse) ── */
+.featured-menu-section-v2 {
+  --featured-categories-bg: url("/immagini/categorie/categorie1.jpg");
+  position: relative;
+  overflow: visible;
+  z-index: 2;
+  background-color: #dce4f0;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(37, 99, 235, 0.055) 0%,
+      rgba(59, 130, 246, 0.028) 45%,
+      rgba(96, 165, 250, 0.05) 100%
+    ),
+    var(--featured-categories-bg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed, fixed;
+}
+
+/* iOS / molti mobile: fixed sul background è instabile → sfondo “normale” legato alla sezione */
+@media (max-width: 900px) {
+  .featured-menu-section-v2 {
+    background-attachment: scroll, scroll;
+  }
+}
+
+/* Titolo categorie a filo hero / viewport superiore — solo questa section usa la classe */
+.featured-menu-section-v2.section-padding {
+  padding-top: 0;
+}
+
+/* ── Categorie home: titolo sopra, carosello orizzontale + scroll (GSAP) ── */
+.featured-categories-block-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.featured-categories-heading-title {
+  font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+  font-weight: 900;
+  color: #ffffff;
+  margin: 8px 0 0;
+  letter-spacing: -0.025em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* Pannello pin (GSAP): la section padre non viene trasformata → bg attachment fixed resta sul viewport */
+.featured-categories-pin-panel {
+  width: 100%;
+  position: relative;
+  z-index: 0;
+}
+
+/* Barra titolo full-bleed, effetto glass come .hero-stats-strip */
+.featured-categories-heading-band {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  /* Copre hairline subpixel tra sezione precedente e vetro quando GSAP pin è attivo */
+  margin-top: -3px;
+  margin-bottom: 10px;
+}
+
+.featured-categories-heading-chip {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 23px clamp(16px, 4vw, 40px) 22px;
+  border-radius: 0;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+}
+
+.featured-categories-heading-chip .section-kicker {
+  color: #fde68a;
+  font-weight: 700;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+}
+
+.featured-categories-scroll-inner {
+  max-width: min(920px, 100vw - 32px);
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(12px, 2vw, 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Carosello a tutta larghezza schermo, padding orizzontale = respiro prima dell’ultima card */
+.category-carousel-viewport--fullbleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding-left: clamp(18px, 4vw, 42px);
+  padding-right: clamp(18px, 4vw, 42px);
+  box-sizing: border-box;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding-top: calc(28px + 15px);
+  padding-bottom: calc(36px + 15px);
+}
+
+.category-carousel-track {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 3rem;
+  width: max-content;
+  will-change: transform;
+}
+
+.category-carousel-card {
+  position: relative;
+  flex: 0 0 auto;
+  width: 368px;
+  padding: 0;
+  border-radius: 20px;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s linear,
+    z-index 0s 0s;
+  box-shadow:
+    0 10px 28px rgba(15, 23, 42, 0.14),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
+  overflow: hidden;
+}
+
+/* Bordo interno sopra il contenuto (inset box-shadow sulla card restava coperto dal visual) */
+.category-carousel-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  border-radius: inherit;
+  box-sizing: border-box;
+  border: 5px solid #2563eb;
+  opacity: 0;
+  transition: opacity 0.45s linear;
+  pointer-events: none;
+}
+
+.category-carousel-card-visual {
+  position: relative;
+  width: 100%;
+  min-height: 384px;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+/* Leggera vignetta solo verso alto/basso: testo leggibile senza “riquadri” bianchi */
+.category-carousel-card-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.58) 0%, transparent 38%),
+    linear-gradient(to top, rgba(15, 23, 42, 0.52) 0%, transparent 40%);
+}
+
+.category-carousel-card-visual--icon::after {
+  background-image:
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.06) 0%, transparent 38%),
+    linear-gradient(to top, rgba(30, 64, 175, 0.045) 0%, transparent 40%);
+}
+
+/*
+ * Card editoriale (reference sushi burrito): zona bianca sopra + fascia #004AAD sotto,
+ * separazione obliqua ~30°. Filigrana hero solo sul bianco. Il toast resta a colori naturali
+ * sopra entrambe le zone (::before/::after sotto al <img> grazie allo z-index).
+ */
+.category-carousel-card--split-editorial {
+  border-radius: 32px;
+  box-shadow:
+    0 12px 32px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+.category-carousel-card-visual--split-editorial {
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: 368px;
+}
+
+.category-carousel-card-visual--split-editorial::after {
+  background-image: linear-gradient(
+    to bottom,
+    rgba(15, 23, 42, 0.04) 0%,
+    transparent 22%
+  );
+}
+
+.category-carousel-card-media--split-editorial {
+  background: #ffffff !important;
+  overflow: hidden;
+}
+
+/* Filigrana hero solo sul poligono bianco (stesso bordo obliquo della fascia blu) */
+.category-carousel-card-media--split-editorial::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* Diagonale ~22° (meno inclinata, target 20-25°) */
+  clip-path: polygon(0 0, 100% 0, 100% 22%, 0 62%);
+  background: url("/immagini/categorie/hero.svg") 50% 26% / 92% auto no-repeat;
+  opacity: 0.08;
+}
+
+/* Fascia blu sotto la diagonale (sotto al toast: z-index 0) */
+.category-carousel-card-media--split-editorial::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  clip-path: polygon(0 100%, 100% 100%, 100% 22%, 0 62%);
+  background: #004aad;
+}
+
+.category-carousel-card-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-carousel-card-media--icon {
+  background: linear-gradient(165deg, #f8fafc 0%, #e8eef4 55%, #dce3ec 100%);
+}
+
+.category-carousel-card-title {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 14px 14px 10px;
+  text-align: center;
+  font-size: clamp(1.65rem, 3.5vw, 2.45rem);
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-shadow:
+    0 2px 14px rgba(0, 0, 0, 0.45),
+    0 4px 28px rgba(0, 0, 0, 0.35);
+}
+
+.category-carousel-card-visual--icon .category-carousel-card-title {
+  color: #0f172a;
+  text-shadow:
+    0 0 22px rgba(255, 255, 255, 0.95),
+    0 2px 10px rgba(255, 255, 255, 0.85);
+}
+
+.category-carousel-card-meta {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 12px 16px 17px;
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.94);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  text-shadow:
+    0 1px 10px rgba(0, 0, 0, 0.5),
+    0 2px 18px rgba(0, 0, 0, 0.35);
+}
+
+.category-carousel-card-visual--icon .category-carousel-card-meta {
+  color: #334155;
+  text-shadow:
+    0 0 14px rgba(255, 255, 255, 0.92),
+    0 1px 3px rgba(255, 255, 255, 0.85);
+}
+
+/* Sopra le regole --icon: titolo Parkinsans (come da design system), scuro su bianco */
+.category-carousel-card--split-editorial .category-carousel-card-title {
+  z-index: 3;
+  font-family: var(--font-title);
+  font-weight: 800;
+  color: #0f172a;
+  text-shadow: none;
+  padding-top: 18px;
+  letter-spacing: -0.02em;
+}
+
+.category-carousel-card--split-editorial .category-carousel-card-meta {
+  z-index: 3;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
+  padding-bottom: 20px;
+}
+
+.category-carousel-card-icon-img {
+  --carousel-icon-y: 18px;
+  position: relative;
+  z-index: 0;
+  width: auto;
+  height: auto;
+  max-width: 96%;
+  max-height: min(453px, 86vmin);
+  object-fit: contain;
+  transform: translateY(var(--carousel-icon-y));
+  /* Stesso blu del bottone “Vedi tutto…” (#2563eb), senza rifare asset PNG */
+  filter: brightness(0) saturate(100%) invert(34%) sepia(92%) saturate(2796%)
+    hue-rotate(214deg) brightness(98%) contrast(96%);
+}
+
+.category-carousel-card-icon-img[data-carousel-icon="toast"] {
+  --carousel-icon-y: 8px;
+  max-height: min(308px, 70vmin);
+}
+
+.category-carousel-card-icon-img[data-carousel-icon="avocado"] {
+  --carousel-icon-y: 0px;
+  max-height: min(302px, 68vmin);
+}
+
+.category-carousel-card-icon-img[data-carousel-icon="sushi"] {
+  --carousel-icon-y: 36px;
+  max-height: min(453px, 86vmin);
+}
+
+.category-carousel-card-icon-img[data-carousel-icon="expanded"] {
+  --carousel-icon-y: 18px;
+  max-height: min(453px, 86vmin);
+}
+
+/* Toast editoriale: niente filtro blu delle altre icone; sopra fascia e filigrana */
+.category-carousel-card.category-carousel-card--split-editorial
+  .category-carousel-card-icon-img {
+  position: relative;
+  z-index: 2;
+  max-width: 92%;
+  max-height: min(78%, 280px);
+  width: auto;
+  height: auto;
+  --carousel-icon-y: 6px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 20px rgba(15, 23, 42, 0.16));
+}
+
+/* Pasta / secondi / dolci: immagine centrale più grande */
+.category-carousel-card.category-carousel-card--split-editorial
+  .category-carousel-card-icon-img[data-carousel-icon="pasta"],
+.category-carousel-card.category-carousel-card--split-editorial
+  .category-carousel-card-icon-img[data-carousel-icon="secondi"],
+.category-carousel-card.category-carousel-card--split-editorial
+  .category-carousel-card-icon-img[data-carousel-icon="dolci"] {
+  max-width: 96%;
+  max-height: min(88%, 318px);
+}
+
+/* Altri piatti: asset più compatto */
+.category-carousel-card.category-carousel-card--split-editorial
+  .category-carousel-card-icon-img[data-carousel-icon="altripiatti"] {
+  max-width: 84%;
+  max-height: min(62%, 218px);
+  --carousel-icon-y: 18px;
+}
+
+.category-carousel-card:hover .category-carousel-card-icon-img,
+.category-carousel-card:focus-within .category-carousel-card-icon-img {
+  animation: category-card-icon-hover-y 1.05s linear infinite alternate;
+}
+
+@keyframes category-card-icon-hover-y {
+  0% {
+    transform: translateY(calc(var(--carousel-icon-y) + 3px));
+  }
+  100% {
+    transform: translateY(calc(var(--carousel-icon-y) - 7px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-carousel-card:hover .category-carousel-card-icon-img,
+  .category-carousel-card:focus-within .category-carousel-card-icon-img {
+    animation: none !important;
+    transform: translateY(var(--carousel-icon-y));
+  }
+}
+
+.category-carousel-card:hover,
+.category-carousel-card:focus-visible {
+  transform: translateY(-12px) scale(1.035);
+  box-shadow:
+    0 22px 48px rgba(15, 23, 42, 0.22),
+    0 0 0 1px rgba(37, 99, 235, 0.12);
+  z-index: 50;
+}
+
+.category-carousel-card:hover::before,
+.category-carousel-card:focus-visible::before {
+  opacity: 1;
+}
+
+.category-carousel-card:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.featured-categories-cta-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.featured-categories-view-all-btn {
+  background: #ffffff !important;
+  color: #1d4ed8 !important;
+  border: 2px solid #2563eb !important;
+  border-radius: 999px !important;
+  padding: 12px 26px !important;
+  font-family: var(--font-subtitle) !important;
+  font-weight: 800 !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+}
+
+.featured-categories-view-all-btn:hover {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 14px 32px rgba(37, 99, 235, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-carousel-viewport--fullbleed {
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+    padding-top: calc(24px + 10px);
+    padding-bottom: calc(32px + 12px);
+    scroll-snap-type: x proximity;
+  }
+  .category-carousel-track {
+    will-change: auto;
+  }
+  .category-carousel-card {
+    scroll-snap-align: start;
+  }
+  .category-carousel-card:hover {
+    transform: none;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   MOBILE (≤768px): la sezione categorie passa da carosello orizzontale
+   pinnato (GSAP) a griglia statica 2 colonne × N righe. Lo sfondo a
+   immagine orizzontale (`categorie1.jpg`) viene sostituito da un gradient
+   coordinato col tono "About" + i banchi di pesci animati riusati da
+   `<AboutFishLanes>` (montato condizionalmente solo in mobile dal JSX).
+   Il pin GSAP è disattivato da JS quando `matchMedia(max-width:768px)`
+   matcha (vedi `CategoryScrollCarouselSection.tsx`).
+   ───────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .featured-menu-section-v2 {
+    background-color: #ffffff;
+    background-image: none;
+    background-attachment: scroll;
+    overflow: hidden;
+  }
+
+  .featured-categories-heading-chip {
+    padding: 19px 14px 18px;
+    /* Stesso effetto vetro usato in `.gallery-strip-v2 .gallery-header-row`
+       e nel chip desktop: il blur prende il colore dei pesci sotto + gradient. */
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+  }
+
+  .featured-categories-heading-chip .section-kicker {
+    color: #1d4ed8;
+    text-shadow: none;
+  }
+
+  .featured-categories-heading-title {
+    color: #0f172a;
+    text-shadow: none;
+  }
+
+  /* Niente full-bleed né overflow clipping: la viewport diventa un
+     wrapper normale con padding del container. */
+  .category-carousel-viewport--fullbleed {
+    width: auto;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 18px 16px 8px;
+    overflow: visible;
+  }
+
+  /* Track: griglia 2 colonne. `transform: none !important` per neutralizzare
+     qualsiasi inline transform residuo lasciato da GSAP cambiando viewport. */
+  .category-carousel-track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: auto;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  /* Card: niente larghezza fissa, riempie la cella di griglia. */
+  .category-carousel-card {
+    width: auto;
+    flex: none;
+    border-radius: 16px;
+  }
+
+  .category-carousel-card.category-carousel-card--split-editorial {
+    border-radius: 18px;
+  }
+
+  /* Visual: card più piccole, quasi quadrate. */
+  .category-carousel-card-visual {
+    min-height: 0;
+    aspect-ratio: 1 / 1.05;
+  }
+
+  .category-carousel-card-visual--split-editorial {
+    aspect-ratio: 1 / 1;
+    max-width: none;
+  }
+
+  /* Titolo: rimpicciolito + padding ridotto. */
+  .category-carousel-card-title,
+  .category-carousel-card-visual--icon .category-carousel-card-title,
+  .category-carousel-card--split-editorial .category-carousel-card-title {
+    font-size: clamp(0.92rem, 3.6vw, 1.1rem);
+    padding: 10px 8px 4px;
+    letter-spacing: -0.018em;
+    line-height: 1.1;
+  }
+
+  /* Meta (X piatti) */
+  .category-carousel-card-meta,
+  .category-carousel-card-visual--icon .category-carousel-card-meta,
+  .category-carousel-card--split-editorial .category-carousel-card-meta {
+    font-size: 0.58rem;
+    padding: 6px 8px 9px;
+    letter-spacing: 0.1em;
+  }
+
+  /* Icone categoria: max-height in % della card (non più px assoluti). */
+  .category-carousel-card-icon-img,
+  .category-carousel-card-icon-img[data-carousel-icon="toast"],
+  .category-carousel-card-icon-img[data-carousel-icon="avocado"],
+  .category-carousel-card-icon-img[data-carousel-icon="sushi"],
+  .category-carousel-card-icon-img[data-carousel-icon="expanded"] {
+    --carousel-icon-y: 6px;
+    max-height: 70%;
+    max-width: 86%;
+  }
+
+  .category-carousel-card.category-carousel-card--split-editorial
+    .category-carousel-card-icon-img,
+  .category-carousel-card.category-carousel-card--split-editorial
+    .category-carousel-card-icon-img[data-carousel-icon="pasta"],
+  .category-carousel-card.category-carousel-card--split-editorial
+    .category-carousel-card-icon-img[data-carousel-icon="secondi"],
+  .category-carousel-card.category-carousel-card--split-editorial
+    .category-carousel-card-icon-img[data-carousel-icon="dolci"],
+  .category-carousel-card.category-carousel-card--split-editorial
+    .category-carousel-card-icon-img[data-carousel-icon="altripiatti"] {
+    --carousel-icon-y: 6px;
+    max-height: 60%;
+    max-width: 78%;
+  }
+
+  /* Niente lift al tap: su mobile non serve il translateY -12. */
+  .category-carousel-card:hover,
+  .category-carousel-card:focus-visible {
+    transform: none;
+    box-shadow:
+      0 8px 22px rgba(15, 23, 42, 0.16),
+      0 0 0 1px rgba(15, 23, 42, 0.06);
+  }
+
+  /* ── Slide-in delle card (gestito da scroll listener + rAF in
+     `CategoryScrollCarouselSection.tsx`) ─────────────────────────────────────
+     Stati:
+       - `.is-slide-ready` (applicata in render dal JSX su mobile) → la card
+         parte fuori scena (sinistra/destra in base a `data-mobile-side`)
+       - `.is-slide-ready.is-in-view` (toggleata dal listener)        → la
+         card torna in posizione (translateX 0).
+     Le card della stessa riga condividono Y, quindi entrano "all'unisono".
+     Il toggle è bidirezionale → l'animazione si replay anche scrollando
+     verso l'alto. La sezione ha `overflow: hidden` quindi le card
+     translate fuori dalla viewport restano clippate.
+     Nota implementativa: NON si usa IntersectionObserver perché
+     `translateX(±110%)` sposta il bounding-rect orizzontalmente fuori dal
+     root della observer → in alcuni browser l'intersezione non viene
+     riconosciuta. Lo scroll listener calcola direttamente
+     `getBoundingClientRect().top/bottom` (insensibili a `translateX`) e
+     decide la visibilità verticale via overlap > 18%. */
+  .category-carousel-card.is-slide-ready {
+    opacity: 0;
+    transition:
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.55s ease;
+    will-change: transform, opacity;
+  }
+
+  .category-carousel-card.is-slide-ready[data-mobile-side="left"] {
+    transform: translateX(-110%);
+  }
+
+  .category-carousel-card.is-slide-ready[data-mobile-side="right"] {
+    transform: translateX(110%);
+  }
+
+  .category-carousel-card.is-slide-ready.is-in-view {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  /* Le file di pesci (variante densa, vedi <AboutFishLanes lanes={8}>) stanno
+     sotto le card ma sopra lo sfondo della sezione. Il pin-panel deve restare
+     sopra ai pesci, e i pesci sotto al wrap CTA. */
+  .featured-menu-section-v2--mobile-grid .featured-categories-pin-panel {
+    z-index: 1;
+  }
+
+  /* Spaziatura del CTA "Vedi tutto" */
+  .featured-categories-scroll-inner {
+    padding: 16px 16px 8px;
+    gap: 0.5rem;
+  }
+}
+
+.featured-header-v2 {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.featured-header-v2 h3 {
+  font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+  font-weight: 900;
+  color: #0f172a;
+  margin: 8px 0 0;
+  letter-spacing: -0.025em;
+}
+
+.menu-cta-ghost {
+  background: transparent;
+  border: 2px solid #2563eb;
+  color: #2563eb;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.menu-cta-ghost:hover {
+  background: #2563eb;
+  color: #fff;
+}
+
+/* Bento grid layout */
+.category-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 200px;
+  gap: 16px;
+}
+
+.category-bento-card {
+  border-radius: 20px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.3s ease;
+}
+
+.category-bento-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.24);
+}
+
+/* Bento spans — asymmetric layout */
+.bento-card-1 { grid-column: span 7; grid-row: span 2; }
+.bento-card-2 { grid-column: span 5; }
+.bento-card-3 { grid-column: span 5; }
+.bento-card-4 { grid-column: span 4; }
+.bento-card-5 { grid-column: span 4; }
+.bento-card-6 { grid-column: span 4; }
+
+.bento-num {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bento-body {
+  padding: 20px 24px;
+  background: linear-gradient(to top, rgba(15,23,42,0.82) 0%, transparent 100%);
+}
+
+.bento-body h4 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 4px;
+  line-height: 1.2;
+}
+
+.bento-body p {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0 0 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bento-body small {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fde68a;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
