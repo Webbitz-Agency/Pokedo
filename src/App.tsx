@@ -18,6 +18,8 @@ import {
 import { isPokeManagerMarketingPortal } from "./portal";
 import type { UiLanguage } from "./i18n";
 import { translateText, ALLERGEN_TITLES_I18N } from "./i18n";
+import type { MenuOption, MenuGroup, MenuItem, MenuCategory, CartItem, PokeSummaryLinePart, PokeSummaryRowModel, BuilderItem, Order, AdminTable, Route, AdminTab, ProviderAdminTab, ProviderClientListItem, ProviderClientDetail, PokePhaseKey, AppSettings, PublicAllergenFiltersStorage, MenuVariantChoice, PokeBuilderOption, BeverageOption, OptionDisplayGroup, AdditionalFilterTagOption } from "./types";
+import { QR_TABLE_PRINT_PER_PAGE, ORDER_STATUSES, ORDER_STORAGE_PUBLIC_KEY, PUBLIC_FILTERS_STORAGE_KEY, OPENED_ORDERS_STORAGE_KEY, UI_LANGUAGE_STORAGE_KEY, POKE_PHASE_DESCRIPTION_SEED_KEY, TABLE_GUEST_SESSION_PREFIX, TABLE_GUEST_NAME_PREFIX, TABLE_GUEST_COUNT_PREFIX, ADMIN_STATUS_COLORS, ORDER_STATUS_LABELS, TABLE_COURSES, HERO_TRAIL_LENGTH, HERO_PHASE_PROGRESS_THRESHOLDS, HERO_TRAIL_DRAW_MS, HERO_TRAIL_HOLD_MS, HERO_TRAIL_CYCLE_MS } from "./constants";
 import { AboutFishLanes } from "./AboutFishLanes";
 import { CategoryScrollCarouselSection, categoryHomeIcon, categoryCarouselIconKind } from "./CategoryScrollCarouselSection";
 import { ModalPortal } from "./ModalPortal";
@@ -25,66 +27,6 @@ import pokedoLogo from "./pokedoLogo.png";
 import pokeBlankScaffold from "./poke-blank-scaffold.json";
 // CTA 3D hover: decommentare quando riattivi ./Poke3DHoverButton.tsx
 // import Poke3DHoverButton from "./Poke3DHoverButton";
-
-const QR_TABLE_PRINT_PER_PAGE = 12;
-
-type MenuOption = { id: number; name: string; price: number; is_out_of_stock: boolean };
-type MenuGroup = {
-  id: number;
-  name: string;
-  kind: string;
-  required: boolean;
-  force_min: number;
-  force_max: number;
-  allow_quantity: boolean;
-  options: MenuOption[];
-};
-type MenuItem = {
-  id: number;
-  name: string;
-  description?: string;
-  image_url?: string;
-  price: number;
-  active: boolean;
-  allergen_codes?: number[];
-  tag_ids?: string[];
-  variants?: {
-    id: number;
-    name: string;
-    choices: {
-      id: number;
-      name: string;
-      included: boolean;
-      extra_price: number;
-      allergen_codes?: number[];
-      tag_ids?: string[];
-      is_out_of_stock?: boolean;
-      inactive_until?: string | null;
-    }[];
-    force_min?: number;
-    force_max?: number;
-    linked_poke_builder_id?: number;
-    linked_poke_group_id?: number;
-  }[];
-  groups: MenuGroup[];
-};
-type MenuCategory = { id: number; name: string; description?: string; image_url?: string; active?: boolean; is_beverage?: boolean; items: MenuItem[] };
-type CartItem = {
-  id: number;
-  source_item_id?: number;
-  variant_signature?: string;
-  /** Mappa variantId → { choiceId: quantity }. Per varianti force_max=1 contiene una sola chiave con qty=1. */
-  variant_selected_by_variant_id?: Record<number, Record<number, number>>;
-  variant_note?: string;
-  poke_builder_id?: number;
-  poke_selected_by_group?: Record<number, Record<number, number>>;
-  poke_note?: string;
-  name: string;
-  price: number;
-  quantity: number;
-  details?: string[];
-  course?: 1 | 2 | 3;
-};
 
 function extractAllergenCodesFromName(name: string) {
   const match = name.match(/\s*\((\s*\d+\s*(?:,\s*\d+\s*)*)\)\s*$/);
@@ -117,196 +59,6 @@ function OptionSurchargeCrownIcon({ className = "option-chip-crown" }: { classNa
     </svg>
   );
 }
-
-type PokeSummaryLinePart = {
-  text: string;
-  hasSurcharge: boolean;
-  surchargeTotal: number;
-};
-
-type PokeSummaryRowModel = {
-  label: string;
-  normalParts: PokeSummaryLinePart[];
-  extraParts: PokeSummaryLinePart[];
-};
-type BuilderItem = {
-  id: number;
-  name: string;
-  description: string;
-  image_url?: string;
-  price: number;
-  included_proteins: number;
-  max_extra_proteins: number;
-  /** Se false, la variante non compare nel flusso pubblico /crea-la-tua-poke */
-  active?: boolean;
-  groups: {
-    id: number;
-    name: string;
-    description?: string;
-    required: boolean;
-    force_min: number;
-    force_max: number;
-    options: {
-      id: number;
-      name: string;
-      price: number;
-      is_out_of_stock: boolean;
-      allergen_codes?: number[];
-      tag_ids?: string[];
-    }[];
-  }[];
-};
-type Order = {
-  id: number;
-  source: string;
-  service_type: string;
-  status: string;
-  customer_name?: string;
-  table_number?: string;
-  note?: string;
-  total_price: number;
-  payload: Record<string, unknown>;
-  created_at: string;
-};
-type AdminTable = {
-  id: number;
-  table_number: string;
-  access_code: string;
-  route: string;
-  created_at: string;
-  occupied?: boolean;
-  active_session_id?: number | null;
-};
-type Route = "/" | "/menu" | "/crea-la-tua-poke" | "/completa-ordine" | "/amministrazione" | "/totem" | "/totem/crea-la-tua-poke" | "/totem/completa-ordine";
-type AdminTab = "panoramica" | "ordini" | "menu" | "poke" | "tavoli" | "impostazioni";
-type ProviderAdminTab = "panoramica" | "clienti" | "fatturazione" | "messaggi";
-type ProviderClientListItem = {
-  tenant_id: number;
-  tenant_slug: string;
-  tenant_name: string;
-  public_token?: string | null;
-  active: boolean;
-  company_name?: string;
-  vat_number?: string;
-  legal_address?: string;
-  email?: string;
-  contact_name?: string;
-  phone?: string;
-  next_billing_date?: string;
-  website_domain?: string;
-};
-type ProviderClientDetail = ProviderClientListItem & {
-  admin_secondary_username: string;
-  admin_secondary_password: string;
-  payments: { id: number; payment_date: string; amount: number; status: string }[];
-};
-type PokePhaseKey = "base" | "proteine" | "green" | "salsa" | "crunchy";
-type AppSettings = {
-  activity: {
-    logo_url: string;
-    business_name: string;
-    vat_number: string;
-    business_phone: string;
-    personal_name: string;
-    personal_phone: string;
-    address: string;
-  };
-  site: {
-    poke_phase_labels: Record<PokePhaseKey, string>;
-    home_hero_url: string;
-    menu_hero_url: string;
-    poke_hero_url: string;
-    about_image_url: string;
-    gallery_images: string[];
-    table_cover_rules: {
-      id: number;
-      name: string;
-      start_time: string;
-      end_time: string;
-      cost_pp: number;
-      active: boolean;
-    }[];
-    tag_rules: {
-      id: number;
-      name: string;
-      color: string;
-      additional_filter: boolean;
-    }[];
-    pickup_asap_enabled: boolean;
-    pickup_time_rule: {
-      day: number;
-      enabled: boolean;
-      slots: {
-        start_time: string;
-        end_time: string;
-        interval_minutes: number;
-      }[];
-    }[];
-    orders_blocked: {
-      enabled: boolean;
-      reason: string;
-    };
-  };
-};
-
-const ORDER_STATUSES = ["received", "in_preparazione", "servito"];
-const ORDER_STORAGE_PUBLIC_KEY = "pokedo_order_items_public_v1";
-const PUBLIC_FILTERS_STORAGE_KEY = "pokedo_public_allergen_filters_v1";
-const OPENED_ORDERS_STORAGE_KEY = "pokedo_admin_opened_orders_v1";
-const UI_LANGUAGE_STORAGE_KEY = "pokedo_ui_language_v1";
-const POKE_PHASE_DESCRIPTION_SEED_KEY = "pokedo_poke_phase_description_seed_v1";
-const TABLE_GUEST_SESSION_PREFIX = "pokedo_table_guest_session_";
-const TABLE_GUEST_NAME_PREFIX = "pokedo_table_guest_name_";
-const TABLE_GUEST_COUNT_PREFIX = "pokedo_table_guest_count_";
-const ADMIN_STATUS_COLORS: Record<string, string> = {
-  pending_confirmation: "status-preparing",
-  received: "status-received",
-  in_preparazione: "status-preparing",
-  servito: "status-served"
-};
-const ORDER_STATUS_LABELS: Record<string, string> = {
-  pending_confirmation: "Da confermare",
-  received: "Ricevuto",
-  in_preparazione: "In preparazione",
-  servito: "Servito"
-};
-const TABLE_COURSES = [1, 2, 3] as const;
-
-/* Lunghezza dell'arco di linea che collega i 5 pallini delle label di
-   fase nella hero. Calcolata analiticamente: arco di raggio 53.75
-   user-units (viewBox 100x100) che copre 106.26° (≈ 1.855 rad), quindi
-   length = 53.75 × 1.855 ≈ 99.71. La definiamo come costante per evitare
-   di dipendere da `SVGPathElement.getTotalLength()` (fragile in alcuni
-   browser su path con comando `A`, e richiederebbe re-render dopo mount
-   con flicker della linea). */
-const HERO_TRAIL_LENGTH = 99.71;
-
-/* Soglie di "progress" dell'animazione (0..1) a cui ciascuna label
-   delle fasi del poke deve apparire: corrispondono al frazione di arco
-   tracciato quando la testa della linea attraversa la y del pallino di
-   quella label.
-
-   Geometria: arco di raggio 53.75 attorno a centro (57.25, 50). I 5
-   pallini formano angoli (math) rispetto al centro:
-     base     (25, 7) → 233.13°
-     proteine (9, 27) → 205.51°
-     green    (3.5,50) → 180.00°
-     salse    (9, 73) → 154.49°
-     crunchy  (25,93) → 126.87°
-   Lo span totale dell'arco è 106.26°. La progress di un pallino è la
-   sua distanza angolare dal punto di partenza (base) divisa per lo
-   span. */
-const HERO_PHASE_PROGRESS_THRESHOLDS = [0, 0.26, 0.5, 0.74, 1] as const;
-
-/* Durate in ms dell'animazione di tracciamento della linea. La
-   draw-phase è circa il 30% più veloce della prima versione (4500 ms →
-   3450 ms): la sync linea/label si conserva automaticamente perché le
-   soglie in HERO_PHASE_PROGRESS_THRESHOLDS sono espresse come frazioni
-   di `progress` (= cyclePos / HERO_TRAIL_DRAW_MS), quindi indipendenti
-   dal valore assoluto della durata. */
-const HERO_TRAIL_DRAW_MS = 3450;
-const HERO_TRAIL_HOLD_MS = 4500;
-const HERO_TRAIL_CYCLE_MS = HERO_TRAIL_DRAW_MS + HERO_TRAIL_HOLD_MS;
 
 function clampCourse(value: unknown): 1 | 2 | 3 {
   const num = Number(value);
@@ -455,11 +207,6 @@ function getTableGuestNameStorageKey(scope: string) {
 function getTableGuestCountStorageKey(scope: string) {
   return `${TABLE_GUEST_COUNT_PREFIX}${scope}`;
 }
-
-type PublicAllergenFiltersStorage = {
-  excludedAllergens: number[];
-  activeFilterTags: string[];
-};
 
 function readPublicFiltersFromStorage(): PublicAllergenFiltersStorage {
   try {
@@ -1040,8 +787,6 @@ function isVariantChoiceActive(choice: { is_out_of_stock?: boolean; inactive_unt
   return untilRaw < todayIso;
 }
 
-type MenuVariantChoice = NonNullable<MenuItem["variants"]>[number]["choices"][number];
-
 function filterVariantChoices(choices: MenuVariantChoice[] | undefined, excludedAllergens: number[]) {
   return (Array.isArray(choices) ? choices : []).filter((choice) => {
     if (!isVariantChoiceActive(choice)) return false;
@@ -1097,16 +842,6 @@ function filterMenuItemVariantsForAllFilters(
     })
     .filter((variant) => variant.choices.length > 0);
 }
-
-type PokeBuilderOption = BuilderItem["groups"][number]["options"][number];
-type BeverageOption = PokeBuilderOption & { category_id?: number; category_name?: string };
-
-type OptionDisplayGroup = {
-  key: string;
-  name: string | null;
-  color: string;
-  options: PokeBuilderOption[];
-};
 
 const BEVERAGE_CATEGORY_SEPARATOR_COLORS = ["#2563eb", "#059669", "#d97706", "#7c3aed", "#dc2626", "#0891b2"];
 
@@ -1206,8 +941,6 @@ function matchesAdditionalFilterTags(tagIds: string[] | undefined, activeFilterT
   const normalized = sanitizeTagIds(tagIds);
   return activeFilterTagIds.some((tagId) => normalized.includes(tagId));
 }
-
-type AdditionalFilterTagOption = { id: string; name: string; color: string };
 
 function buildAdditionalFilterTagRulesMap(
   tagRules: { name: string; color: string; additional_filter?: boolean }[]
