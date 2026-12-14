@@ -25,7 +25,8 @@ import { PNG } from "pngjs";
 import pixelmatch from "pixelmatch";
 
 const BASELINE = process.argv.includes("--baseline");
-const RUN_FLOWS = process.argv.includes("--flussi");
+const SOLO_FLUSSI = process.argv.includes("--solo-flussi");
+const RUN_FLOWS = process.argv.includes("--flussi") || SOLO_FLUSSI;
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, "scripts/verifica-rotte.json"), "utf8"));
 const OUT = path.join(ROOT, "verifica", BASELINE ? "baseline" : "current");
@@ -162,7 +163,7 @@ async function nuovaPagina(context) {
   return page;
 }
 
-for (const vp of CFG.viewports) {
+for (const vp of SOLO_FLUSSI ? [] : CFG.viewports) {
   for (const lang of CFG.languages) {
     const context = await browser.newContext({ viewport: { width: vp.width, height: vp.height }, deviceScaleFactor: 1 });
     await stubTraduzioni(context);
@@ -189,13 +190,77 @@ for (const vp of CFG.viewports) {
 }
 
 // ── Flussi comportamentali (aggiunti dai task 6-10) ─────────────────────────
-const FLUSSI = {};
+async function navigaInApp(page, path) {
+  // Navigazione interna (pushState + popstate): la stessa meccanica di goTo()
+  // dell'app. NIENTE page.goto: ricaricherebbe la pagina azzerando lo stato.
+  await page.evaluate((p) => {
+    window.history.pushState({}, "", p);
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  }, path);
+  await page.waitForLoadState("networkidle").catch(() => {});
+  await page.waitForTimeout(300);
+}
+
+const FLUSSI = {
+  // Task 6: carrello in formato produzione caricato, righe visibili; i campi
+  // cliente sopravvivono alla navigazione interna (nessun reset che oggi non avviene).
+  async checkout(context) {
+    const page = await context.newPage();
+    await page.addInitScript(
+      (cart) => window.localStorage.setItem("pokedo_order_items_public_v1", cart),
+      JSON.stringify(CFG.carrelloProduzioneSeed)
+    );
+    await page.goto(URL_BASE + "/completa-ordine", { waitUntil: "networkidle" });
+    await page.waitForTimeout(500);
+    for (const item of Object.values(CFG.carrelloProduzioneSeed)) {
+      const visibile = await page.getByText(item.name.trim()).first().isVisible().catch(() => false);
+      if (!visibile) throw new Error(`riga carrello non visibile: ${item.name.trim()}`);
+    }
+    // step 1 → 2
+    const avanti = page.locator(".checkout-step-actions button", { hasText: "Avanti" });
+    await avanti.click();
+    // step 2: scegli un orario (ASAP se disponibile, altrimenti prima ora+minuti)
+    const selOra = page.locator(".checkout-time-selects select").first();
+    const valori = await selOra.locator("option").evaluateAll((os) => os.map((o) => o.value).filter(Boolean));
+    if (valori.length === 0) throw new Error("nessun orario di ritiro disponibile nel flusso");
+    await selOra.selectOption(valori[0]);
+    if (valori[0] !== "__asap__") {
+      const selMin = page.locator(".checkout-time-selects select").nth(1);
+      const minuti = await selMin.locator("option").evaluateAll((os) => os.map((o) => o.value).filter(Boolean));
+      if (minuti.length) await selMin.selectOption(minuti[0]);
+    }
+    await avanti.click();
+    // step 3: campi cliente
+    await page.locator('input[placeholder="Nome"]').fill("Mario");
+    await page.locator('input[placeholder="Cognome"]').fill("Rossi");
+    await page.locator('input[placeholder="Telefono"]').fill("3331234567");
+    await page.locator('input[placeholder="Email"]').fill("mario.rossi@example.com");
+    // navigazione interna a /menu e ritorno
+    await page.locator("nav.main-nav button", { hasText: "Menu" }).first().click();
+    await page.waitForTimeout(500);
+    if (!(await page.locator(".menu-dishes-grid, .menu-cat-strip").first().isVisible().catch(() => false))) {
+      throw new Error("navigazione a /menu non avvenuta");
+    }
+    await navigaInApp(page, "/completa-ordine");
+    for (const [sel, atteso] of [
+      ['input[placeholder="Nome"]', "Mario"],
+      ['input[placeholder="Cognome"]', "Rossi"],
+      ['input[placeholder="Telefono"]', "3331234567"],
+      ['input[placeholder="Email"]', "mario.rossi@example.com"],
+    ]) {
+      const valore = await page.locator(sel).inputValue();
+      if (valore !== atteso) throw new Error(`campo ${sel} perso dopo navigazione: "${valore}" ≠ "${atteso}"`);
+    }
+    await page.close();
+  },
+};
 
 if (RUN_FLOWS) {
   const nomi = Object.keys(FLUSSI);
   if (nomi.length === 0) console.log("flussi: nessun flusso definito (ok nei primi task)");
   for (const nome of nomi) {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await stubTraduzioni(context);
     try {
       await FLUSSI[nome](context);
       console.log(`flusso ${nome}: OK`);
