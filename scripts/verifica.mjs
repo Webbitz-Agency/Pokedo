@@ -98,6 +98,8 @@ function normalizzaDom(html) {
   return html
     .replace(/ style="[^"]*"/g, "")
     .replace(/<canvas[^>]*>[\s\S]*?<\/canvas>/g, "<canvas></canvas>")
+    // Gli hash dei bundle cambiano a ogni build: non sono una differenza.
+    .replace(/\/assets\/([A-Za-z0-9_.]+)-[A-Za-z0-9_-]{8}\.(js|css)/g, "/assets/$1-HASH.$2")
     // Puro stato di animazione (reveal on scroll, slide attiva dei caroselli):
     // non è struttura, flappa col timing.
     .replace(/ ?\bis-revealed\b/g, "")
@@ -234,7 +236,9 @@ for (const file of fs.readdirSync(BASE_DIR).sort()) {
     continue;
   }
   if (file.endsWith(".html")) {
-    if (fs.readFileSync(basePath, "utf8") !== fs.readFileSync(curPath, "utf8")) {
+    // normalizza entrambi i lati: vale anche per baseline salvate prima di
+    // un'aggiunta alle regole di normalizzazione (idempotente).
+    if (normalizzaDom(fs.readFileSync(basePath, "utf8")) !== normalizzaDom(fs.readFileSync(curPath, "utf8"))) {
       problemi.push(`${file}: struttura DOM diversa`);
       differenze++;
     }
