@@ -1,0 +1,9 @@
+/* Fogli della vetrina spezzati per area (Task 12 riordino).
+   L'ORDINE degli @import è l'ordine del vecchio styles.css: non riordinare. */
+@import "./01-base-e-navbar.css";
+@import "./02-poke-builder.css";
+@import "./03-landing-e-marketing.css";
+@import "./04-storefront-modali.css";
+@import "./05-home.css";
+@import "./06-menu-card-e-topbar.css";
+@import "./07-ordine-drawer-modali.css";

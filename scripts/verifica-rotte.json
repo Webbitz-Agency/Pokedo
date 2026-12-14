@@ -1,0 +1,70 @@
+{
+  "port": 4173,
+  "frozenTime": "2026-12-14T12:00:00+01:00",
+  "advanceMs": 10000,
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "languages": [
+    "it",
+    "ja"
+  ],
+  "routes": [
+    {
+      "name": "home",
+      "path": "/",
+      "masks": [
+        "canvas",
+        ".hero-carousel-viewport"
+      ]
+    },
+    {
+      "name": "menu",
+      "path": "/menu",
+      "masks": [
+        "canvas"
+      ]
+    },
+    {
+      "name": "poke",
+      "path": "/crea-la-tua-poke",
+      "masks": [
+        "canvas"
+      ]
+    },
+    {
+      "name": "checkout",
+      "path": "/completa-ordine",
+      "masks": [
+        "canvas"
+      ]
+    }
+  ],
+  "carrelloProduzioneSeed": {
+    "23374864": {
+      "id": 23374864,
+      "source_item_id": 23374864,
+      "name": "Gyozette",
+      "price": 10,
+      "quantity": 1,
+      "course": 1
+    },
+    "23374882": {
+      "id": 23374882,
+      "source_item_id": 23374882,
+      "name": "Tagliolino al Tartufo  Bianco ",
+      "price": 30,
+      "quantity": 1,
+      "course": 1
+    }
+  }
+}

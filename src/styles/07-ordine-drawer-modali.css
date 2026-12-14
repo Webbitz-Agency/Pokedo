@@ -1,0 +1,1703 @@
+/* ============================================================
+   Order drawer: bottoni azione (Completa ordine + Aggiungi bevande)
+   ============================================================ */
+.order-drawer-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  margin-top: 12px;
+  align-items: stretch;
+}
+
+.order-drawer-actions > .cta.big {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 12px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Override misure del bottone "Aggiungi bevande" (stile home-blob-btn) dentro
+   il drawer ordine: stessa altezza del bottone "Completa ordine" gemello */
+.order-drawer-add-drinks.cta.home-blob-btn {
+  border-radius: 12px !important;
+  text-transform: none;
+}
+
+.order-drawer-add-drinks .home-blob-btn__label {
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 380px) {
+  .order-drawer-actions > .cta.big {
+    font-size: 0.85rem;
+    padding: 11px 8px;
+  }
+  .order-drawer-add-drinks .home-blob-btn__label {
+    font-size: 0.85rem;
+  }
+}
+
+/* ============================================================
+   Modal bevande
+   ============================================================ */
+.drinks-modal-overlay {
+  /* sopra al drawer ordini (.overlay = z-index 90, drawer dentro) */
+  z-index: 9999 !important;
+}
+
+.drinks-modal {
+  width: min(560px, 94vw);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 24px 56px rgba(2, 6, 23, 0.22);
+}
+
+.drinks-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.drinks-modal-header h4 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+.drinks-modal-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.drinks-modal-close:hover {
+  background: rgba(239, 68, 68, 0.2);
+  transform: scale(1.05);
+}
+
+.drinks-modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 16px 20px 8px;
+}
+
+.drinks-modal-empty {
+  text-align: center;
+  color: #64748b;
+  margin: 24px 0;
+}
+
+/* ============================================================
+   Separatori tag tra gli ingredienti delle fasi del poke builder
+   ============================================================ */
+.poke-builder-main .option-grid--poke-builder .poke-phase-tag-separator {
+  --tag-color: #cbd5e1;
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  position: relative;
+  padding: 22px 0 14px;
+  margin-top: 8px;
+}
+
+/* Il primo separatore (in cima alla lista) ha meno spazio sopra */
+.poke-builder-main .option-grid--poke-builder .poke-phase-tag-separator:first-child {
+  padding-top: 4px;
+  margin-top: 0;
+}
+
+.poke-builder-main .option-grid--poke-builder .poke-phase-tag-separator::before,
+.poke-builder-main .option-grid--poke-builder .poke-phase-tag-separator::after {
+  content: "";
+  flex: 1 1 0;
+  height: 1px;
+  background-color: var(--tag-color);
+  opacity: 0.85;
+}
+
+.poke-builder-main .option-grid--poke-builder .poke-phase-tag-separator__pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  height: 26px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.2px solid var(--tag-color);
+  background: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  margin: 0 12px;
+  line-height: 1;
+}
+
+.poke-builder-main .option-grid--poke-builder .poke-phase-tag-separator__pill.is-empty {
+  min-width: 80px;
+  height: 18px;
+  padding: 0;
+  background: #ffffff;
+}
+
+.poke-builder-main .option-grid--poke-builder .poke-phase-tag-separator.is-untagged {
+  --tag-color: #cbd5e1;
+}
+
+@media (max-width: 640px) {
+  .poke-builder-main .option-grid--poke-builder .poke-phase-tag-separator {
+    padding: 16px 0 10px;
+    margin-top: 4px;
+  }
+  .poke-builder-main .option-grid--poke-builder .poke-phase-tag-separator:first-child {
+    padding-top: 2px;
+    margin-top: 0;
+  }
+  .poke-builder-main .option-grid--poke-builder .poke-phase-tag-separator__pill {
+    font-size: 0.7rem;
+    padding: 0 12px;
+    min-width: 60px;
+    height: 22px;
+  }
+  .poke-builder-main .option-grid--poke-builder .poke-phase-tag-separator__pill.is-empty {
+    min-width: 60px;
+    height: 14px;
+  }
+}
+
+/* Griglia option-chip dentro al modal: usa lo stesso layout della fase
+   bevande del poke builder, ma adattata alla larghezza ridotta del modal. */
+.drinks-modal-grid {
+  --poke-chip-w: 36ch;
+}
+
+.drinks-modal .option-grid--poke-builder {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 720px) {
+  .drinks-modal .option-grid--poke-builder {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Replica degli stili "oro" della fase bevande del poke builder, scoped al modal */
+.drinks-modal .option-chip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.drinks-modal .option-chip-crown {
+  flex-shrink: 0;
+  color: #d97706;
+  filter: drop-shadow(0 0 0.5px rgba(180, 83, 9, 0.22));
+}
+
+.drinks-modal .option-chip.selected .option-chip-crown {
+  color: #b45309;
+  filter: drop-shadow(0 0 0.5px rgba(251, 191, 36, 0.28));
+}
+
+.drinks-modal em.chip-price-surcharge {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 12px;
+  color: #92400e;
+  background: rgba(251, 191, 36, 0.32);
+  border: 1px solid rgba(217, 119, 6, 0.38);
+  border-radius: 999px;
+  padding: 4px 10px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.drinks-modal .option-chip.option-chip--surcharge {
+  border-width: 2px;
+  border-style: solid;
+  border-color: #ca8a04;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.drinks-modal .option-chip.option-chip--surcharge.selected {
+  border-color: #eab308;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 1px 3px rgba(15, 23, 42, 0.07);
+}
+
+.drinks-modal .option-chip-trailing {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.drinks-modal .chip-qty-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--poke-brand-gradient);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  font-variant-numeric: tabular-nums;
+}
+
+.drinks-modal .chip-qty-pill-num {
+  min-width: 1.35ch;
+  text-align: center;
+  padding: 0 1px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.drinks-modal .chip-qty-pill-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0 5px;
+  flex-shrink: 0;
+  border-radius: 0;
+  transition: opacity 0.15s ease, transform 0.12s ease;
+}
+
+.drinks-modal .chip-qty-pill-btn:hover {
+  opacity: 0.88;
+}
+
+.drinks-modal .chip-qty-pill-btn:active {
+  transform: scale(0.94);
+}
+
+.drinks-modal .option-grid.option-grid--poke-builder .option-chip {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 52px;
+  font-size: 0.9rem;
+}
+
+.drinks-modal .option-grid.option-grid--poke-builder .option-chip-label {
+  font-size: 0.9rem;
+  line-height: 1.28;
+}
+
+.drinks-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  flex-wrap: wrap;
+}
+
+.drinks-modal-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.drinks-modal-summary strong {
+  color: #1f3a8a;
+  font-size: 1rem;
+}
+
+.drinks-modal-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drinks-modal-btn {
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s ease, transform 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.drinks-modal-btn--ghost {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.drinks-modal-btn--ghost:hover {
+  background: rgba(239, 68, 68, 0.18);
+}
+
+.drinks-modal-btn--primary {
+  background: linear-gradient(135deg, #1f3a8a, #2563eb);
+  color: #ffffff;
+}
+
+.drinks-modal-btn--primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(31, 58, 138, 0.25);
+}
+
+.drinks-modal-btn--primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .drinks-modal {
+    width: 100%;
+    max-height: 92vh;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .drinks-modal-footer {
+    padding: 12px 16px;
+  }
+
+  .drinks-modal-summary {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .drinks-modal-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .drinks-modal-btn {
+    flex: 1 1 0;
+    text-align: center;
+  }
+}
+
+/* =====================================================================
+   Public Variant Modal - Stile "Poke Page" (option-chip bianche, divise per variante)
+   Usato in: menuItemVariantModal e orderItemEditModal (menu_variant)
+   ===================================================================== */
+
+.public-variant-poke-style {
+  display: grid;
+  gap: 18px;
+}
+
+.public-variant-poke-style .admin-item-variant-public-group {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.public-variant-poke-style .admin-item-variant-public-group.is-missing {
+  background: transparent;
+  border: 0;
+}
+
+.public-variant-poke-style .admin-item-variant-public-group.is-overflow {
+  background: transparent;
+  border: 0;
+}
+
+.public-variant-poke-style .admin-item-variant-public-head h5 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.public-variant-poke-style .option-grid--poke-builder {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 720px) {
+  .public-variant-poke-style .option-grid--poke-builder {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  }
+}
+
+.public-variant-poke-style .option-chip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  min-height: 44px;
+  border-radius: 14px;
+  border: 1.5px solid #e2e8f0;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.public-variant-poke-style .option-chip:hover:not(.disabled) {
+  border-color: #93c5fd;
+  background: #f8fafc;
+}
+
+.public-variant-poke-style .option-chip.selected {
+  border-color: #2563eb;
+  background: linear-gradient(180deg, #eff6ff, #ffffff);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+}
+
+.public-variant-poke-style .option-chip.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.public-variant-poke-style .option-chip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.9rem;
+  line-height: 1.28;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.public-variant-poke-style .option-chip-trailing {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.public-variant-poke-style .option-chip-crown {
+  flex-shrink: 0;
+  color: #d97706;
+  filter: drop-shadow(0 0 0.5px rgba(180, 83, 9, 0.22));
+}
+
+.public-variant-poke-style .option-chip.selected .option-chip-crown {
+  color: #b45309;
+  filter: drop-shadow(0 0 0.5px rgba(251, 191, 36, 0.28));
+}
+
+.public-variant-poke-style em.chip-price-surcharge {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 12px;
+  color: #92400e;
+  background: rgba(251, 191, 36, 0.32);
+  border: 1px solid rgba(217, 119, 6, 0.38);
+  border-radius: 999px;
+  padding: 4px 10px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.public-variant-poke-style .option-chip.option-chip--surcharge {
+  border-width: 2px;
+  border-color: #ca8a04;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 1px 2px rgba(15, 23, 42, 0.05);
+}
+
+.public-variant-poke-style .option-chip.option-chip--surcharge.selected {
+  border-color: #eab308;
+  background: linear-gradient(180deg, #fffbeb, #ffffff);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 0 0 2px rgba(234, 179, 8, 0.2);
+}
+
+.public-variant-poke-style .chip-qty-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1f3a8a, #2563eb);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  font-variant-numeric: tabular-nums;
+}
+
+.public-variant-poke-style .chip-qty-pill-num {
+  min-width: 1.35ch;
+  text-align: center;
+  padding: 0 1px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.public-variant-poke-style .chip-qty-pill-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  line-height: 1;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0 5px;
+  flex-shrink: 0;
+  border-radius: 0;
+  transition: opacity 0.15s ease, transform 0.12s ease;
+}
+
+.public-variant-poke-style .chip-qty-pill-btn:hover {
+  opacity: 0.88;
+}
+
+.public-variant-poke-style .chip-qty-pill-btn:active {
+  transform: scale(0.94);
+}
+
+.public-variant-poke-style .chip-qty-pill-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.public-variant-poke-style .admin-item-variant-public-status {
+  justify-self: start;
+}
+
+@media (max-width: 600px) {
+  .public-variant-poke-style .option-grid--poke-builder {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* Layout verticale: label sopra a tutta larghezza, prezzo/pill sotto a destra */
+  .public-variant-poke-style .option-chip {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    align-items: stretch;
+    padding: 9px 10px;
+    min-height: 56px;
+    font-size: 0.82rem;
+    gap: 6px;
+  }
+  .public-variant-poke-style .option-chip-label {
+    font-size: 0.82rem;
+    line-height: 1.22;
+    align-items: flex-start;
+  }
+  .public-variant-poke-style .option-chip-trailing {
+    justify-self: end;
+    align-self: end;
+  }
+  .public-variant-poke-style em.chip-price-surcharge {
+    font-size: 10.5px;
+    padding: 3px 8px;
+  }
+  .public-variant-poke-style .chip-qty-pill {
+    font-size: 13px;
+    padding: 3px 6px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   TOTEM MODE
+   ═══════════════════════════════════════════════════════ */
+
+/* Login screen */
+.totem-login-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+}
+
+.totem-login-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 48px 40px;
+  width: min(460px, calc(100vw - 40px));
+  text-align: center;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.35);
+}
+
+.totem-login-logo {
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.totem-login-logo-img {
+  max-height: 72px;
+  max-width: 220px;
+  object-fit: contain;
+}
+
+.totem-login-brand {
+  font-size: 28px;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.totem-login-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 8px;
+  color: #0f172a;
+}
+
+.totem-login-sub {
+  font-size: 15px;
+  color: #64748b;
+  margin: 0 0 28px;
+}
+
+.totem-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.totem-login-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 18px;
+  text-align: center;
+  letter-spacing: 0.1em;
+  outline: none;
+  transition: border-color 0.15s;
+  box-sizing: border-box;
+}
+
+.totem-login-input:focus {
+  border-color: #3b82f6;
+}
+
+.totem-login-error {
+  color: #dc2626;
+  font-size: 14px;
+  margin: 0;
+}
+
+.totem-login-btn {
+  padding: 14px;
+  background: #f43f5e;
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.totem-login-btn:hover:not(:disabled) {
+  background: #e11d48;
+}
+
+.totem-login-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Order success overlay */
+.totem-order-success-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(6px);
+}
+
+.totem-order-success-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 56px 48px;
+  width: min(420px, calc(100vw - 40px));
+  text-align: center;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.3);
+}
+
+.totem-order-success-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #22c55e;
+  color: #fff;
+  font-size: 36px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.totem-order-success-card h2 {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 10px;
+  color: #0f172a;
+}
+
+.totem-order-success-card p {
+  font-size: 16px;
+  color: #475569;
+  margin: 0 0 8px;
+}
+
+.totem-order-success-reset {
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+/* Menu page totem layout — sidebar fixed, content offset */
+.menu-page--totem {
+  padding-left: 230px; /* push content past the fixed sidebar */
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* Override the global .container which uses 100vw — in totem mode
+   the available width is (viewport - 230px sidebar), so subtract it
+   plus 24px breathing room on each side */
+.menu-page--totem .container {
+  width: min(1220px, calc(100vw - 230px - 48px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.totem-category-sidebar {
+  position: fixed;
+  top: 0;           /* start from the very top */
+  left: 0;
+  height: 100vh;
+  width: 230px;
+  background: linear-gradient(160deg, #1e3a8a 0%, #2563eb 100%);
+  overflow-y: auto;
+  z-index: 55; /* below topbar (z-index: 60) — navbar covers the top portion */
+  /* push list content below the navbar (76px height + 1px border) */
+  padding: 0 12px;
+  padding-top: calc(76px + 1px + 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  box-shadow: 4px 0 24px rgba(37, 99, 235, 0.35);
+}
+
+.totem-category-sidebar__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.totem-category-sidebar__btn {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  color: #e0eaff;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.1s;
+  line-height: 1.3;
+}
+
+.totem-category-sidebar__btn:hover {
+  background: rgba(186, 230, 253, 0.25);
+  border-color: #7dd3fc;
+  color: #fff;
+  transform: translateX(2px);
+}
+
+.totem-category-sidebar__btn:active {
+  transform: scale(0.97);
+}
+
+/* ── Totem sidebar: card categoria identica alla home (split-editorial) ─ */
+/* Sovrascriviamo solo le proprietà dimensionali incompatibili con la sidebar */
+.totem-sidebar-cat-card.category-carousel-card {
+  width: 100% !important;
+  flex: none !important;
+  /* Ombra morbida al posto di quella netta della card originale */
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.totem-sidebar-cat-card.category-carousel-card::before {
+  /* Niente bordo blu sull'hover nella sidebar */
+  display: none !important;
+}
+
+.totem-sidebar-cat-card.category-carousel-card:hover,
+.totem-sidebar-cat-card.category-carousel-card:focus-visible {
+  transform: scale(1.02) !important;
+}
+
+.totem-sidebar-cat-card .category-carousel-card-visual {
+  min-height: 0 !important;
+  aspect-ratio: 1 / 1 !important;
+}
+
+/* Titolo e meta: dimensioni ridotte per la sidebar stretta */
+.totem-sidebar-cat-card .category-carousel-card-title {
+  font-size: clamp(0.75rem, 2.8vw, 1rem) !important;
+  padding: 8px 8px 2px !important;
+}
+
+.totem-sidebar-cat-card .category-carousel-card-meta {
+  font-size: 0.6rem !important;
+  padding: 4px 8px 8px !important;
+}
+
+
+/* Totem poke builder layout */
+.poke-builder-page--totem {
+  padding-left: 230px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.poke-builder-page--totem .container {
+  width: min(1220px, calc(100vw - 230px - 48px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Totem checkout layout */
+.checkout-page--totem {
+  padding-left: 230px;
+  box-sizing: border-box;
+}
+
+.checkout-page--totem .container {
+  width: min(900px, calc(100vw - 230px - 48px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Totem checkout form */
+.checkout-page--totem .totem-checkout-name-form {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.checkout-page--totem .checkout-name-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+
+.checkout-page--totem .checkout-back-btn {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+  text-align: center;
+  transition: color 0.15s;
+}
+
+.checkout-page--totem .checkout-back-btn:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+/* Totem: scelta ritiro ora / più tardi */
+.totem-pickup-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 8px 0;
+}
+
+.totem-pickup-choice h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+}
+
+.totem-pickup-choice-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+}
+
+.totem-pickup-btn {
+  font-size: 1.1rem !important;
+  padding: 18px 12px !important;
+  border-radius: 14px !important;
+}
+
+.totem-pickup-btn--later {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+  border: 2px solid #cbd5e1 !important;
+}
+
+.totem-pickup-btn--later:hover {
+  background: #e2e8f0 !important;
+}
+
+/* Totem: selezione orario ritiro più tardi */
+.totem-later-time {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.totem-later-time h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Totem: riepilogo orario scelto */
+.totem-later-summary {
+  background: #eff6ff;
+  border: 1.5px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.totem-later-edit-btn {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 6px;
+  text-decoration: underline;
+  margin-left: auto;
+}
+
+/* In totem mode the side tabs are replaced by navbar buttons — hide them */
+.allergen-side-tab--totem {
+  display: none !important;
+}
+
+/* ── Totem virtual keyboard ─────────────────────────────────────────────── */
+.totem-keyboard {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10060; /* sopra overlay modal (10050) */
+  background: #1e293b;
+  border-top: 2px solid #2563eb;
+  padding: 42px 12px 18px; /* top padding per fare spazio al bottone X */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.4);
+}
+
+.totem-keyboard__row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.totem-keyboard__key {
+  flex: 1;          /* si espande per riempire tutta la riga */
+  min-width: 0;
+  height: 52px;
+  padding: 0 4px;
+  background: #334155;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  color: #f1f5f9;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.1s;
+  user-select: none;
+}
+
+.totem-keyboard__key:active {
+  background: #2563eb;
+  border-color: #3b82f6;
+}
+
+.totem-keyboard__key--wide {
+  flex: 1.5;
+  background: #ef4444;
+  border-color: #dc2626;
+}
+
+.totem-keyboard__key--caps {
+  flex: 2;
+  background: #475569;
+  font-size: 13px;
+}
+
+.totem-keyboard__key--space {
+  flex: 5;
+  background: #475569;
+}
+
+.totem-keyboard__close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+
+.totem-keyboard__close:active {
+  background: rgba(255,255,255,0.3);
+}
+
+.totem-keyboard__key--enter {
+  flex: 2;
+  background: #16a34a;
+  border-color: #15803d;
+  font-size: 14px;
+}
+
+.totem-keyboard__key--ok {
+  flex: 2;
+  background: #16a34a;
+  border-color: #15803d;
+  font-size: 14px;
+}
+
+/* Highlight the active input field */
+.totem-kb-active-input {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25) !important;
+  outline: none;
+}
+
+/* Inline badge for totem nav buttons */
+.order-badge--inline {
+  position: relative;
+  top: -1px;
+  margin-left: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TOTEM — Card piatti: layout auto-height (come mobile) per evitare overflow testi
+   Scoped su .menu-page--totem, non tocca il sito normale.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Le card piatti nel totem usano altezza dinamica: l'immagine si ridimensiona
+   tramite aspect-ratio, il testo ha sempre spazio sufficiente. */
+.menu-page--totem .menu-dish-item {
+  height: auto;
+  min-height: 0;
+  grid-template-rows: auto 1fr auto;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+/* Thumb: esce dal flusso absolute → rientra nel grid come relativa con aspect-ratio */
+.menu-page--totem .menu-dish-thumb {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border-radius: 0;
+}
+
+.menu-page--totem .menu-dish-thumb-img {
+  border-radius: 0;
+}
+
+/* Contenuto: più padding per separare bene i testi */
+.menu-page--totem .menu-dish-content {
+  padding: 10px 14px 6px;
+}
+
+.menu-page--totem .menu-dish-title-row h5 {
+  font-size: 1rem;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.menu-page--totem .menu-dish-content p {
+  font-size: 0.72rem;
+  line-height: 1.4;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* Area prezzo + bottone */
+.menu-page--totem .menu-dish-actions {
+  padding: 8px 14px 14px;
+  gap: 8px;
+}
+
+.menu-page--totem .menu-dish-price {
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.menu-page--totem .dish-add-btn {
+  padding: 7px 16px;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TOTEM — Size card poke builder: colonne 1fr (come i piatti) + padding laterale.
+   Con max-content le colonne sfondano il container ignorando il padding-right.
+   Con 1fr si adattano allo spazio disponibile come fa la griglia dei piatti.
+   Applicato su entrambe le route: /totem e /totem/crea-la-tua-poke.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Stesse proporzioni originali (226:261:290) ma scalate per stare nel container.
+   Con fr proporzionali, Small < Medium < Large come sul sito normale. */
+.menu-page--totem .builder-size-cards,
+.poke-builder-page--totem .builder-size-cards {
+  grid-template-columns: 226fr 261fr 290fr !important;
+  column-gap: 30px !important;
+  padding-inline: 32px !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+}
+
+/* Wrap e card: si adattano alla colonna proporzionale */
+.menu-page--totem .size-card-wrap,
+.poke-builder-page--totem .size-card-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.menu-page--totem .size-card,
+.poke-builder-page--totem .size-card {
+  width: 100% !important;
+  /* max-width gestito dal tier CSS originale (226/261/290px) */
+}
+
+/* Bowl image, content padding, font size: zero override.
+   Identici al sito normale — la progressione Small<Medium<Large emerge
+   dalle colonne proporzionali 226fr:261fr:290fr. */
+
+/* Bottone e content: zero override — identici al sito normale /menu. */
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TOTEM RESPONSIVE — Ottimizzato per schermo kiosk 21,5" verticale (≈1080×1920px)
+   Tutte le regole sono scoped su classi totem, non intaccano il sito normale.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Portrait kiosk ≤ 1200px (1080px wide, 1920px tall) ── */
+@media (max-width: 1200px) {
+
+  /* ----- Sidebar: bottoni più grandi per il tocco ---- */
+  .totem-category-sidebar {
+    width: 200px;
+    padding: 0 8px;
+    padding-top: calc(70px + 1px + 14px);
+  }
+
+  .totem-category-sidebar__list {
+    gap: 10px;
+  }
+
+  .totem-category-sidebar__btn {
+    min-height: 56px;
+    padding: 14px 10px;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    border-radius: 12px;
+    line-height: 1.25;
+  }
+
+  /* ----- Content area: offset = larghezza sidebar 200px ---- */
+  .menu-page--totem {
+    padding-left: 200px;
+  }
+
+  .menu-page--totem .container {
+    width: min(1220px, calc(100vw - 200px - 24px));
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .poke-builder-page--totem {
+    padding-left: 200px;
+  }
+
+  .poke-builder-page--totem .container {
+    width: min(1220px, calc(100vw - 200px - 24px));
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .checkout-page--totem {
+    padding-left: 200px;
+  }
+
+  .checkout-page--totem .container {
+    width: min(680px, calc(100vw - 200px - 24px));
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  /* Checkout: colonna singola — più comodo con tastiera a schermo */
+  .checkout-page--totem .checkout-name-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* ----- Tastiera virtuale: tasti grandi per il dito ---- */
+  .totem-keyboard {
+    left: 0;
+    padding: 10px 14px 20px;
+    gap: 7px;
+  }
+
+  .totem-keyboard__row {
+    gap: 7px;
+  }
+
+  .totem-keyboard__key {
+    height: 66px;
+    font-size: 21px;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 0 4px;
+  }
+
+  .totem-keyboard__key--ok,
+  .totem-keyboard__key--enter {
+    font-size: 16px;
+  }
+
+  .totem-keyboard__close {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+    top: 10px;
+    right: 14px;
+  }
+
+  /* ----- Navbar totem: riduci padding per far stare tutti i bottoni ---- */
+  .totem-nav-btn {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+}
+
+/* ── Kiosk con scaling > 100% (viewport < 900px) ── */
+@media (max-width: 900px) {
+
+  /* Sidebar ancora più compatta */
+  .totem-category-sidebar {
+    width: 170px;
+    padding: 0 6px;
+    padding-top: calc(70px + 1px + 12px);
+  }
+
+  .totem-category-sidebar__btn {
+    min-height: 52px;
+    padding: 12px 8px;
+    font-size: 12.5px;
+  }
+
+  .menu-page--totem {
+    padding-left: 170px;
+  }
+
+  .menu-page--totem .container {
+    width: min(1220px, calc(100vw - 170px - 16px));
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .poke-builder-page--totem {
+    padding-left: 170px;
+  }
+
+  .poke-builder-page--totem .container {
+    width: min(1220px, calc(100vw - 170px - 16px));
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .checkout-page--totem {
+    padding-left: 170px;
+  }
+
+  .checkout-page--totem .container {
+    width: min(600px, calc(100vw - 170px - 16px));
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .totem-keyboard {
+    left: 0;
+    padding: 8px 10px 16px;
+    gap: 5px;
+  }
+
+  .totem-keyboard__row {
+    gap: 5px;
+  }
+
+  .totem-keyboard__key {
+    height: 58px;
+    font-size: 18px;
+    border-radius: 9px;
+    padding: 0 2px;
+  }
+
+  .totem-keyboard__key--ok,
+  .totem-keyboard__key--enter {
+    font-size: 14px;
+  }
+}
+
+/* ── Login screen: portrait-first su kiosk ── */
+@media (max-width: 1200px) {
+  .totem-login-card {
+    max-width: 420px;
+    padding: 40px 32px;
+  }
+
+  .totem-login-logo-img {
+    height: 72px;
+  }
+
+  .totem-login-title {
+    font-size: 1.5rem;
+  }
+
+  .totem-login-input {
+    height: 56px;
+    font-size: 16px;
+  }
+
+  .totem-login-btn {
+    height: 56px;
+    font-size: 17px;
+  }
+}
+
+/* ── Order success overlay: grande e leggibile su kiosk ── */
+@media (max-width: 1200px) {
+  .totem-order-success-card {
+    max-width: 440px;
+    padding: 48px 36px;
+  }
+
+  .totem-order-success-icon {
+    font-size: 72px;
+  }
+
+  .totem-order-success-card h2 {
+    font-size: 1.7rem;
+  }
+
+  .totem-order-success-card p {
+    font-size: 1rem;
+  }
+
+  .totem-order-success-reset {
+    height: 56px;
+    font-size: 17px;
+  }
+}
+
+/* ── Sezione allergeni per piatto (checkout totem + sito) ─────────────── */
+.checkout-dish-allergens {
+  margin-top: 20px;
+  padding: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.checkout-dish-allergens h4 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.checkout-dish-allergens__lead {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+}
+
+.dish-allergen-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dish-allergen-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.dish-allergen-row__name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #1e293b;
+}
+
+.dish-allergen-row__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  overflow: visible;
+}
+
+.dish-allergen-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.15s, border-color 0.15s, background 0.15s;
+  min-width: 56px;
+  min-height: 48px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  z-index: 1;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dish-allergen-btn img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.dish-allergen-btn small {
+  font-size: 0.6rem;
+  text-align: center;
+  color: #475569;
+  max-width: 52px;
+  line-height: 1.2;
+}
+
+.dish-allergen-btn.selected {
+  opacity: 1;
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+.dish-allergen-btn.selected small {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* ── Menu Category Strip ── */
+.menu-cat-strip {
+  border-top: 1px solid #dbeafe;
+  height: 52px;
+  overflow: hidden;
+}
+
+.menu-cat-strip__track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  overflow-x: auto;
+  padding: 0 16px;
+  scrollbar-width: none;
+}
+
+.menu-cat-strip__track::-webkit-scrollbar {
+  display: none;
+}
+
+.menu-cat-strip__item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  border: 1.5px solid #dbeafe;
+  background: #f0f7ff;
+  color: #1e3a8a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  white-space: nowrap;
+  height: 36px;
+}
+
+.menu-cat-strip__item:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.menu-cat-strip__item:hover .menu-cat-strip__icon {
+  filter: brightness(0) invert(1);
+}
+
+.menu-cat-strip__icon {
+  width: 24px;
+  height: 24px;
+  object-fit: cover;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #dbeafe;
+}
+
+.menu-cat-strip__label {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .menu-cat-strip {
+    top: 64px;
+    height: 46px;
+  }
+  .menu-cat-strip__item {
+    font-size: 12px;
+    padding: 4px 10px 4px 5px;
+    height: 32px;
+  }
+  .menu-cat-strip__icon {
+    width: 20px;
+    height: 20px;
+  }
+}
