@@ -206,6 +206,56 @@ const FLUSSI = {
   // cliente sopravvivono alla navigazione interna (nessun reset che oggi non avviene).
   async checkout(context) {
     const page = await context.newPage();
+    await flussoCheckout(page);
+  },
+
+  // Task 7: poke costruito a metà (taglia + base + 1 proteina), navigazione
+  // interna a /menu e ritorno: step raggiunto e scelte intatti.
+  async pokeAMeta(context, browser) {
+    const ctxMobile = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await stubTraduzioni(ctxMobile);
+    try {
+      const page = await ctxMobile.newPage();
+      await page.goto(URL_BASE + "/crea-la-tua-poke", { waitUntil: "networkidle" });
+      await page.waitForTimeout(600);
+      await page.locator(".size-card-wrap--interactive").first().click();
+      await page.waitForTimeout(400);
+      const chip = page.locator(".option-chip:not(.disabled)").first();
+      const etichettaBase = (await chip.locator(".option-chip-label").innerText()).trim();
+      await chip.click();
+      await page.waitForTimeout(300);
+      if (!(await chip.evaluate((el) => el.classList.contains("selected")))) {
+        throw new Error("opzione base non risulta selezionata dopo il click");
+      }
+      // avanti alla fase proteine (freccia next mobile)
+      await page.locator(".poke-step-mobile-arrow").nth(1).click();
+      await page.waitForTimeout(400);
+      const chipProteina = page.locator(".option-chip:not(.disabled)").first();
+      const etichettaProteina = (await chipProteina.locator(".option-chip-label").innerText()).trim();
+      await chipProteina.click();
+      await page.waitForTimeout(300);
+      const frazionePrima = (await page.locator(".poke-step-mobile-fraction").innerText()).trim();
+      // navigazione interna e ritorno
+      await navigaInApp(page, "/menu");
+      await navigaInApp(page, "/crea-la-tua-poke");
+      const frazioneDopo = (await page.locator(".poke-step-mobile-fraction").innerText()).trim();
+      if (frazioneDopo !== frazionePrima) {
+        throw new Error(`step perso dopo navigazione: "${frazioneDopo}" ≠ "${frazionePrima}"`);
+      }
+      const chipDopo = page.locator(".option-chip.selected .option-chip-label", { hasText: etichettaProteina });
+      if (!(await chipDopo.first().isVisible().catch(() => false))) {
+        throw new Error(`selezione proteina "${etichettaProteina}" persa dopo navigazione`);
+      }
+      if (!etichettaBase) throw new Error("etichetta base vuota");
+      await page.close();
+    } finally {
+      await ctxMobile.close();
+    }
+  },
+};
+
+async function flussoCheckout(page) {
+  {
     await page.addInitScript(
       (cart) => window.localStorage.setItem("pokedo_order_items_public_v1", cart),
       JSON.stringify(CFG.carrelloProduzioneSeed)
@@ -252,8 +302,8 @@ const FLUSSI = {
       if (valore !== atteso) throw new Error(`campo ${sel} perso dopo navigazione: "${valore}" ≠ "${atteso}"`);
     }
     await page.close();
-  },
-};
+  }
+}
 
 if (RUN_FLOWS) {
   const nomi = Object.keys(FLUSSI);
@@ -262,7 +312,7 @@ if (RUN_FLOWS) {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     await stubTraduzioni(context);
     try {
-      await FLUSSI[nome](context);
+      await FLUSSI[nome](context, browser);
       console.log(`flusso ${nome}: OK`);
     } catch (err) {
       problemi.push(`flusso ${nome}: FALLITO — ${err.message.split("\n")[0]}`);
