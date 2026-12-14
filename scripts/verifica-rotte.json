@@ -1,0 +1,17 @@
+{
+  "port": 4173,
+  "frozenTime": "2026-12-14T12:00:00+01:00",
+  "advanceMs": 10000,
+  "viewports": [
+    { "name": "desktop", "width": 1440, "height": 900 },
+    { "name": "mobile", "width": 390, "height": 844 }
+  ],
+  "languages": ["it", "ja"],
+  "routes": [
+    { "name": "home", "path": "/", "masks": ["canvas", ".hero-carousel-viewport"] },
+    { "name": "menu", "path": "/menu", "masks": ["canvas"] },
+    { "name": "poke", "path": "/crea-la-tua-poke", "masks": ["canvas"] },
+    { "name": "checkout", "path": "/completa-ordine", "masks": ["canvas"] }
+  ],
+  "carrelloProduzioneSeed": null
+}
