@@ -5,7 +5,7 @@ import { POKEMANAGER_TEXT } from "./pokemanager-text";
 export type UiLanguage = "it" | "en" | "de" | "es" | "fr" | "zh" | "ja";
 
 export { UI_TEXT, POKEMANAGER_TEXT };
-export { ALLERGEN_TITLES_I18N } from "./allergens";
+export { ALLERGEN_TITLES_I18N, getAllergenDisplayTitle } from "./allergens";
 
 export function translateText(language: UiLanguage, key: string, vars?: Record<string, string | number>) {
   if (isPokeManagerMarketingPortal) {

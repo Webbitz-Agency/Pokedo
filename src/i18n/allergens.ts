@@ -1,4 +1,5 @@
 import type { UiLanguage } from "./index";
+import { getAllergenTitleByCode } from "../components/allergen-icons";
 
 export const ALLERGEN_TITLES_I18N: Partial<Record<UiLanguage, Record<number, string>>> = {
   en: {
@@ -98,3 +99,11 @@ export const ALLERGEN_TITLES_I18N: Partial<Record<UiLanguage, Record<number, str
     14: "卵・卵製品"
   }
 };
+
+export function getAllergenDisplayTitle(code: number, language: UiLanguage): string {
+  if (language !== "it") {
+    const langTitles = ALLERGEN_TITLES_I18N[language];
+    if (langTitles?.[code]) return langTitles[code];
+  }
+  return getAllergenTitleByCode(code);
+}
