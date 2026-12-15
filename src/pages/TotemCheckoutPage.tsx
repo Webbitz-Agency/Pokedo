@@ -11,7 +11,7 @@ export function TotemCheckoutPage() {
   const { orderItemsList, orderTotalAmount } = shell.cart;
   const { handlePickupDateChange, menuCheckoutForm, pickupAllowedHours, pickupAllowedMinutesForHour, pickupDateNotice, setMenuCheckoutForm, todayIsoForPickup } = shell.checkout;
   const { setTotemKbCaps, setTotemKbField, setTotemPickupChoice, submitTotemOrder, totemKbField, totemPickupChoice } = shell.totem;
-  const { saving } = shell.admin;
+  const { saving } = shell.publicStore;
 
   return (
     <section className="checkout-page checkout-page--totem">

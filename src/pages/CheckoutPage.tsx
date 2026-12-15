@@ -13,7 +13,7 @@ export function CheckoutPage() {
   const { getDisplayDetailsForOrderItem, openOrderItemEdit, orderItemsList, orderTotalAmount, removeFromOrder, updateDishQtyById } = shell.cart;
   const { canGoStep2, canGoStep3, canGoStep4, customerTouched, handlePickupDateChange, isEmailValid, isPhoneValid, isPickupAsapSelected, menuCheckoutCompleted, menuCheckoutForm, menuCheckoutMessage, menuCheckoutProgress, menuCheckoutStep, pickupAllowedHours, pickupAllowedMinutesForHour, pickupDateNotice, pickupDateTimeLabel, setCustomerTouched, setMenuCheckoutCompleted, setMenuCheckoutForm, setMenuCheckoutStep, submitCheckoutOrder, todayIsoForPickup } = shell.checkout;
   const { isTableOrderMode } = shell.table;
-  const { saving } = shell.admin;
+  const { saving } = shell.publicStore;
 
   return (
     <section className="checkout-page">

@@ -6,7 +6,7 @@ export function TableGuestModal() {
   const shell = useShell();
   const { loading, t } = shell.nav;
   const { activeTableCoverRule, setTableGuestCount, setTableGuestInput, submitTableGuestName, tableGuestCount, tableGuestInput, tableGuestName, tableGuestsList, tableOrderNumber } = shell.table;
-  const { saving } = shell.admin;
+  const { saving } = shell.publicStore;
 
   return (
     <div className="overlay modal-center" onClick={(e) => e.stopPropagation()}>

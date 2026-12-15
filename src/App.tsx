@@ -91,7 +91,7 @@ export default function App() {
   const { canGoStep2, canGoStep3, canGoStep4, customerTouched, goToCheckout, handlePickupDateChange, isEmailValid, isPhoneValid, isPickupAsapSelected, menuCheckoutCompleted, menuCheckoutForm, menuCheckoutMessage, menuCheckoutProgress, menuCheckoutStep, pickupAllowedHours, pickupAllowedMinutesForHour, pickupDateNotice, pickupDateTimeLabel, setCustomerTouched, setMenuCheckoutCompleted, setMenuCheckoutForm, setMenuCheckoutStep, submitCheckoutOrder, todayIsoForPickup } = shell.checkout;
   const { activeTableCoverRule, assignOrderItemCourse, isTableOrderMode, leaveClosedTable, setTableAllergenModalOpen, setTableGuestCount, setTableGuestInput, showTableCoursePlanner, submitTableGuestName, submitTableOrder, tableAccessRevoked, tableAllergenModalOpen, tableCourseBuckets, tableGuestCount, tableGuestInput, tableGuestModalOpen, tableGuestName, tableGuestsList, tableOrderNumber, tableOrderSuccessOpen, tableTopbarMessage, tableValidating } = shell.table;
   const { TOTEM_KB_ROWS, handleTotemKey, isTotemLoggedIn, setTotemKbCaps, setTotemKbField, setTotemLangMenuOpen, setTotemPasswordInput, setTotemPickupChoice, submitTotemLogin, submitTotemOrder, totemKbCaps, totemKbField, totemLangMenuOpen, totemLoginBusy, totemLoginError, totemOrderSuccess, totemPasswordInput, totemPickupChoice } = shell.totem;
-  const { orders, ordersBlockedModalOpen, saving, setOrdersBlockedModalOpen } = shell.admin;
+  const { ordersBlockedModalOpen, setOrdersBlockedModalOpen } = shell.publicStore;
 
   if (route === "/amministrazione") {
     return (
