@@ -1,5 +1,5 @@
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { formatCurrency, publicApi, resolveMediaSrc } from "../api";
+import { formatCurrency, isNetworkError, publicApi, resolveMediaSrc } from "../api";
 import { isPokeManagerMarketingPortal } from "../portal";
 import type { UiLanguage } from "../i18n";
 import { translateText } from "../i18n";
@@ -320,14 +320,25 @@ export function useShellState() {
     const params = new URLSearchParams(window.location.search);
     const codeFromUrl = params.get("code")?.trim() ?? "";
     const storageKey = `pokedo_table_code_${tableFromPath}`;
-    const codeToTry = codeFromUrl;
+    let storedCode = "";
+    try {
+      storedCode = window.sessionStorage.getItem(storageKey)?.trim() || "";
+    } catch {
+      storedCode = "";
+    }
+    // Fallback al codice già salvato in questa sessione: una navigazione
+    // interna che perde il ?code dall'URL non deve buttare fuori dal tavolo.
+    const codeToTry = codeFromUrl || storedCode;
     if (!codeToTry) {
       setTableOrderNumber(null);
       setTableValidating(false);
       goTo("/menu");
       return;
     }
-    setTableValidating(true);
+    const alreadyValidated = Boolean(storedCode) && storedCode === codeToTry;
+    // Overlay bloccante solo al primo ingresso dal QR: alle navigazioni
+    // successive la ri-validazione gira in background senza congelare i tap.
+    if (!alreadyValidated) setTableValidating(true);
     (async () => {
       try {
         await publicApi.validateTableAccess({ table_number: tableFromPath, access_code: codeToTry });
@@ -339,8 +350,18 @@ export function useShellState() {
         } catch {
           // noop
         }
-      } catch {
+      } catch (e: unknown) {
         if (cancelled) return;
+        if (isNetworkError(e) && alreadyValidated) {
+          // Rete momentaneamente assente ma codice già validato in questa
+          // sessione: si resta al tavolo, la verifica rigira alla prossima
+          // navigazione e il polling ospiti rileva comunque una revoca.
+          setTableOrderNumber(tableFromPath);
+          return;
+        }
+        if (isNetworkError(e)) {
+          showSettingsNotice("error", t("tableNetworkError"));
+        }
         setTableOrderNumber(null);
         try {
           window.sessionStorage.removeItem("pokedo_table_number");
@@ -1880,12 +1901,15 @@ export function useShellState() {
     window.requestAnimationFrame(() => {
       setSettingsNoticeVisible(true);
     });
+    // Gli errori restano visibili più a lungo: 2,2s non bastano per
+    // leggere e capire cosa è andato storto.
+    const visibleMs = kind === "error" ? 4200 : 2200;
     settingsNoticeHideTimer.current = window.setTimeout(() => {
       setSettingsNoticeVisible(false);
-    }, 2200);
+    }, visibleMs);
     settingsNoticeRemoveTimer.current = window.setTimeout(() => {
       setSettingsNotice(null);
-    }, 2550);
+    }, visibleMs + 350);
   }
 
   function resetBuilder() {
@@ -3119,6 +3143,15 @@ export function useShellState() {
         } else {
           submitTableOrder();
         }
+      }
+    } catch (e: unknown) {
+      // Senza questo catch l'invio fallito restava muto: spinner di un
+      // attimo e nessun messaggio, come un tasto che non funziona.
+      const message = e instanceof Error ? e.message : "";
+      if (message.toLowerCase().includes("chius") || message.toLowerCase().includes("scadut")) {
+        setTableAccessRevoked(true);
+      } else {
+        showSettingsNotice("error", t("tableNetworkError"));
       }
     } finally {
       setPublicSaving(false);

@@ -479,10 +479,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 2px 6px;
+  padding: 3px 7px;
   border-radius: 4px;
   color: #fff;
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -491,9 +491,9 @@
 }
 
 .menu-dish-filter-label--also {
-  font-size: 0.58rem;
+  font-size: 0.68rem;
   font-weight: 800;
-  padding: 2px 5px;
+  padding: 3px 6px;
 }
 
 .menu-dish-thumb-img {
@@ -675,9 +675,12 @@
   }
 
   .dish-add-btn {
-    padding: 5px 11px;
-    font-size: 0.7rem;
+    /* Target touch: minimo 36px di altezza, il tasto principale
+       delle card piatti non può essere alto 23px. */
+    padding: 9px 16px;
+    font-size: 0.8rem;
     border-radius: 999px;
+    min-height: 36px;
   }
 }
 
@@ -977,7 +980,7 @@
 }
 
 .size-card-tier--small .size-card-ingredients-text {
-  font-size: clamp(0.62rem, 1.5vw, 0.74rem);
+  font-size: clamp(0.72rem, 1.9vw, 0.8rem);
   line-height: 1.28;
 }
 

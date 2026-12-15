@@ -206,6 +206,22 @@ function getPublicFallback(path: string) {
   return null;
 }
 
+// Timeout delle richieste: senza, su rete mobile instabile una fetch può
+// restare appesa per minuti con la UI bloccata (overlay attesa + bottoni
+// disabilitati). Le traduzioni batch possono essere legittimamente lente.
+const REQUEST_TIMEOUT_MS = 15000;
+const TRANSLATE_TIMEOUT_MS = 60000;
+
+export function isNetworkError(error: unknown): boolean {
+  return Boolean(error) && (error as { code?: string }).code === "network";
+}
+
+function makeNetworkError(): Error {
+  const e = new Error("Problema di connessione: controlla la rete e riprova.") as Error & { code: string };
+  e.code = "network";
+  return e;
+}
+
 async function request(path: string, init?: RequestInit) {
   const isAdminRoute = path.startsWith("/api/admin/");
   const isPublicRoute = path.startsWith("/api/public/");
@@ -238,17 +254,27 @@ async function request(path: string, init?: RequestInit) {
   }
 
   let response: Response;
+  const abortController = new AbortController();
+  const timeoutId = window.setTimeout(
+    () => abortController.abort(),
+    path.includes("/translate-batch") ? TRANSLATE_TIMEOUT_MS : REQUEST_TIMEOUT_MS
+  );
   try {
     response = await fetch(`${API_BASE}${path}`, {
       headers: buildHeaders(),
-      ...init
+      ...init,
+      signal: abortController.signal
     });
-  } catch (error) {
+  } catch {
+    // fetch lancia solo per rete assente/caduta o timeout: errore marcato
+    // "network" così i chiamanti possono distinguerlo dagli errori HTTP.
     if (import.meta.env.DEV && isSafePublicRead(path, method)) {
       publicBackendUnavailableUntil = Date.now() + PUBLIC_BACKEND_RETRY_MS;
       return getPublicFallback(path);
     }
-    throw error;
+    throw makeNetworkError();
+  } finally {
+    window.clearTimeout(timeoutId);
   }
   let bodyText = await response.text();
 

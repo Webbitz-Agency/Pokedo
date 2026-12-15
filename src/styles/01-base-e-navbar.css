@@ -309,7 +309,9 @@ select {
   position: fixed;
   top: 88px;
   right: 22px;
-  z-index: 85;
+  /* Sopra gli overlay dei modal (10050): un avviso di errore deve essere
+     visibile anche col modal tavolo aperto. */
+  z-index: calc(var(--z-overlay) + 10);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -351,6 +353,16 @@ select {
   color: #fff;
   font-size: 13px;
   line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .settings-toast {
+    top: 12px;
+    left: 16px;
+    right: 16px;
+    justify-content: center;
+    text-align: center;
+  }
 }
 
 .main-nav button {
@@ -1265,7 +1277,10 @@ select {
 .site-footer .plain-link {
   color: #93c5fd;
   display: block;
-  margin-bottom: 6px;
+  /* Target touch: padding al posto del solo margine, l'area cliccabile
+     passa da 18px a ~28px di altezza a parità di spaziatura visiva. */
+  padding: 5px 0;
+  margin-bottom: 2px;
   text-decoration: none;
   transition: color 0.2s ease, transform 0.2s ease;
 }

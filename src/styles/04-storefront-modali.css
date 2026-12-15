@@ -1428,17 +1428,23 @@ table button:hover {
     min-height: 72px;
     align-items: center;
     gap: 10px;
+    /* Il messaggio tavolo va a capo su una riga tutta sua invece di
+       finire schiacciato sotto il bottone "Crea il tuo poke". */
+    flex-wrap: wrap;
   }
 
   .table-topbar-message {
-    display: inline-block;
+    display: block;
+    order: 3;
+    flex: 1 1 100%;
     white-space: pre-line;
-    font-size: 10px;
-    line-height: 1.2;
-    text-align: left;
+    font-size: 12px;
+    line-height: 1.3;
+    text-align: center;
     padding: 4px 8px;
     border-radius: 10px;
-    max-width: calc(100vw - 170px);
+    max-width: none;
+    margin: -6px 0 8px;
   }
 
   .brand-logo {
@@ -1453,6 +1459,10 @@ table button:hover {
 
   .main-nav .order-icon-btn.table-mobile-cart-btn {
     display: inline-flex;
+    /* Target touch pieno: non deve farsi schiacciare dal resto dell'header */
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
   }
 
   /* Mostriamo sempre il bottone "Crea il tuo poke" anche da mobile, in versione compatta */
@@ -1479,6 +1489,14 @@ table button:hover {
   /* Su mobile riduciamo l'animazione blob per mantenere il bottone compatto e leggibile */
   .main-nav .cta.home-blob-btn .home-blob-btn__inner {
     display: none;
+  }
+
+  /* Senza i blob colorati, l'hover/focus che fa diventare bianco il testo
+     lo renderebbe invisibile sulla pillola bianca (su mobile l'hover resta
+     "appiccicato" dopo il tap). Testo sempre blu. */
+  .main-nav .cta.home-blob-btn:hover,
+  .main-nav .cta.home-blob-btn:focus-visible {
+    color: var(--blob-color) !important;
   }
 
   .main-nav .cta.home-blob-btn::before {
@@ -2036,7 +2054,7 @@ table button:hover {
     color: #64748b;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
   }
 
@@ -2141,9 +2159,10 @@ table button:hover {
   }
 
   .dish-add-btn {
-    padding: 7px 11px;
+    padding: 9px 14px;
     border-radius: 9px;
     font-size: 14px;
+    min-height: 36px;
   }
 
   .dish-qty-controls {

@@ -593,6 +593,7 @@
 }
 
 .hero-carousel-dot {
+  position: relative;
   width: 10px;
   height: 10px;
   border-radius: 50%;
@@ -601,6 +602,14 @@
   background: transparent;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+/* Area tap estesa (~32px) senza cambiare l'aspetto del pallino */
+.hero-carousel-dot::after {
+  content: "";
+  position: absolute;
+  inset: -11px;
+  border-radius: 50%;
 }
 
 .hero-home-carousel .hero-carousel-dot {
