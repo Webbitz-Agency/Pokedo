@@ -2478,3 +2478,9 @@ table button:hover {
   border-top: 1px solid #eef2f7;
   border-radius: 0 0 16px 16px;
 }
+
+/* ".admin-modal .plain-link { margin-top: 10px }" disallineerebbe Annulla
+   rispetto ad Aggiungi prodotto dentro la riga flex centrata. */
+.public-variant-modal .admin-modal-actions .plain-link {
+  margin-top: 0;
+}
