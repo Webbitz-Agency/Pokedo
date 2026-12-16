@@ -922,7 +922,7 @@ export default function App() {
 
       {menuItemVariantModal && (
         <div className="overlay modal-center" onClick={() => setMenuItemVariantModal(null)}>
-          <article className="info-modal admin-modal" onClick={(e) => e.stopPropagation()}>
+          <article className="info-modal admin-modal public-variant-modal" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
               className="modal-close-btn"
@@ -1189,7 +1189,7 @@ export default function App() {
 
       {orderItemEditModal && (
         <div className="overlay modal-center" onClick={() => setOrderItemEditModal(null)}>
-          <article className="info-modal admin-modal" onClick={(e) => e.stopPropagation()}>
+          <article className="info-modal admin-modal public-variant-modal" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
               className="modal-close-btn"

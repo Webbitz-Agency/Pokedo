@@ -2456,3 +2456,25 @@ table button:hover {
    (Palette: blue #2563eb primary · amber #f59e0b secondary · bg #f4f8ff)
    ═══════════════════════════════════════════════════════════════════ */
 
+
+/* ── Modal varianti prodotto: più corto e con conferma sempre a vista ──
+   Su iPhone 100vh include la zona dietro la barra di Safari: col vecchio
+   calc(100vh - 32px) il fondo del modal (e il bottone Aggiungi, dopo una
+   lista di chips anche lunghissima) restava irraggiungibile. Tetto in dvh
+   e barra azioni sticky sul fondo del riquadro. */
+.info-modal.admin-modal.public-variant-modal {
+  max-height: 80vh;      /* fallback per browser senza dvh */
+  max-height: 85dvh;
+  padding-bottom: 0;     /* il padding inferiore lo mette la barra sticky */
+}
+
+.public-variant-modal .admin-modal-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin: 14px -24px 0;
+  padding: 12px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: #fff;
+  border-top: 1px solid #eef2f7;
+  border-radius: 0 0 16px 16px;
+}
