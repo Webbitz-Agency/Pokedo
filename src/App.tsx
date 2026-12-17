@@ -34,7 +34,7 @@ import { MenuPage } from "./pages/MenuPage";
 import { PokeBuilderPage } from "./pages/PokeBuilderPage";
 import { getAllergenDisplayTitle } from "./i18n";
 import type { BeverageOption } from "./types";
-import { TABLE_COURSES, IUBENDA_PRIVACY_URL, IUBENDA_COOKIE_URL } from "./constants";
+import { TABLE_COURSES, PRIVACY_POLICY_URL, COOKIE_POLICY_URL } from "./constants";
 import { clampCourse, pokeOptionGridWidthCh, isBeverageGroupName, goTo, buildOptionDisplayGroups } from "./lib/helpers";
 import { OptionSurchargeCrownIcon } from "./components/OptionSurchargeCrownIcon";
 import { ALLERGEN_OPTIONS } from "./components/allergen-icons";
@@ -1765,14 +1765,14 @@ export default function App() {
                 {t("menu")}
               </button>
             </div>
-            {(IUBENDA_PRIVACY_URL || IUBENDA_COOKIE_URL) && (
+            {(PRIVACY_POLICY_URL || COOKIE_POLICY_URL) && (
               <div>
                 <h5>Privacy</h5>
-                {IUBENDA_PRIVACY_URL && (
-                  <a href={IUBENDA_PRIVACY_URL} target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+                {PRIVACY_POLICY_URL && (
+                  <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer">Privacy Policy</a>
                 )}
-                {IUBENDA_COOKIE_URL && (
-                  <a href={IUBENDA_COOKIE_URL} target="_blank" rel="noopener noreferrer">Cookie Policy</a>
+                {COOKIE_POLICY_URL && (
+                  <a href={COOKIE_POLICY_URL} target="_blank" rel="noopener noreferrer">Cookie Policy</a>
                 )}
               </div>
             )}

@@ -68,9 +68,9 @@ export const PICKUP_PREP_BUFFER_MINUTES = 10;
 
 export const PICKUP_HOUR_ASAP_VALUE = "__asap__";
 
-export const IUBENDA_PRIVACY_URL = "";
+export const PRIVACY_POLICY_URL = "/privacy.html";
 
-export const IUBENDA_COOKIE_URL = "";
+export const COOKIE_POLICY_URL = "/cookie-policy.html";
 
 export const ADMIN_POKE_PHASES: { key: PokePhaseKey }[] = [
   { key: "base" },
