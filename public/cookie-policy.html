@@ -34,11 +34,15 @@
     text-align: center;
   }
   .testata .marchio {
-    font-family: "Parkinsans", sans-serif;
-    font-weight: 800;
-    font-size: 30px;
-    letter-spacing: 1px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 10px 22px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
   }
+  .testata .marchio img { height: 54px; display: block; }
   .testata h1 {
     font-family: "Parkinsans", sans-serif;
     font-weight: 700;
@@ -97,7 +101,7 @@
 <body>
 
 <header class="testata">
-  <div class="marchio">POKEDO</div>
+  <div class="marchio"><img src="/immagini/logo-pokedo.png" alt="Pokedo"></div>
   <h1>Cookie Policy</h1>
   <div class="sotto">Cookie e tecnologie di archiviazione locale usati da pokedo.it</div>
 </header>

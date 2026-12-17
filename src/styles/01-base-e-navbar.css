@@ -2604,3 +2604,11 @@ select {
   margin-bottom: 10px;
 }
 
+
+
+/* La colonna Privacy del footer non finisce sotto il selettore lingua su mobile */
+@media (max-width: 720px) {
+  .site-footer .footer-privacy-links {
+    padding-bottom: 76px;
+  }
+}

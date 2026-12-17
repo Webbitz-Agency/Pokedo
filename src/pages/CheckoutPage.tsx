@@ -1,5 +1,5 @@
 import { useShell } from "../shell/ShellContext";
-import { PICKUP_HOUR_ASAP_VALUE } from "../constants";
+import { PICKUP_HOUR_ASAP_VALUE, PRIVACY_POLICY_URL } from "../constants";
 import { formatCurrency } from "../api";
 import { goTo, formatAllergenCodesForNote } from "../lib/helpers";
 import { getAllergenDisplayTitle } from "../i18n";
@@ -383,6 +383,16 @@ export function CheckoutPage() {
               </button>
             )}
           </div>
+          {menuCheckoutStep === 4 && (() => {
+            const [prima, dopo] = t("checkoutPrivacyNotice").split("{link}");
+            return (
+              <p className="checkout-privacy-notice" style={{ fontSize: 12, opacity: 0.7, marginTop: 8, marginBottom: 72, textAlign: "center" }}>
+                {prima}
+                <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer">{t("checkoutPrivacyNoticeLink")}</a>
+                {dopo}
+              </p>
+            );
+          })()}
             </>
           )}
         </article>

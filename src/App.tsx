@@ -1766,7 +1766,7 @@ export default function App() {
               </button>
             </div>
             {(PRIVACY_POLICY_URL || COOKIE_POLICY_URL) && (
-              <div>
+              <div className="footer-privacy-links">
                 <h5>Privacy</h5>
                 {PRIVACY_POLICY_URL && (
                   <a href={PRIVACY_POLICY_URL} target="_blank" rel="noopener noreferrer">Privacy Policy</a>

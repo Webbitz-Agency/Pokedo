@@ -96,6 +96,8 @@ export const UI_TEXT: Record<UiLanguage, Record<string, string>> = {
     checkoutCustomerAllergensSummary: "Allergie dichiarate: {allergens}",
     checkoutCustomerAllergensPrivacy:
       "Le informazioni su allergie e intolleranze sono dati relativi alla salute, trattati solo per la preparazione del tuo ordine e sulla base del tuo consenso (art. 9 GDPR). Il conferimento è facoltativo.",
+    checkoutPrivacyNotice: "Inviando l'ordine confermi di aver preso visione dell'{link}.",
+    checkoutPrivacyNoticeLink: "Informativa Privacy",
     phoneInvalid: "Inserisci un numero di telefono di 10 cifre",
     emailInvalid: "Inserisci un'email valida (es. nome@dominio.it)",
     finalSummary: "Riepilogo finale",
@@ -311,6 +313,8 @@ export const UI_TEXT: Record<UiLanguage, Record<string, string>> = {
     checkoutCustomerAllergensSummary: "Declared allergies: {allergens}",
     checkoutCustomerAllergensPrivacy:
       "Allergy and intolerance details are health data, processed only to prepare your order and based on your consent (Art. 9 GDPR). Providing them is optional.",
+    checkoutPrivacyNotice: "By sending your order you confirm that you have read the {link}.",
+    checkoutPrivacyNoticeLink: "Privacy Policy",
     phoneInvalid: "Enter a 10-digit phone number",
     emailInvalid: "Enter a valid email (e.g. name@domain.com)",
     finalSummary: "Final summary",
@@ -527,6 +531,8 @@ export const UI_TEXT: Record<UiLanguage, Record<string, string>> = {
     checkoutCustomerAllergensSummary: "Angegebene Allergien: {allergens}",
     checkoutCustomerAllergensPrivacy:
       "Angaben zu Allergien und Unverträglichkeiten sind Gesundheitsdaten und werden nur zur Zubereitung deiner Bestellung und auf Grundlage deiner Einwilligung verarbeitet (Art. 9 DSGVO). Die Angabe ist freiwillig.",
+    checkoutPrivacyNotice: "Mit dem Absenden der Bestellung bestätigst du, die {link} gelesen zu haben.",
+    checkoutPrivacyNoticeLink: "Datenschutzerklärung",
     phoneInvalid: "Gib eine 10-stellige Telefonnummer ein",
     emailInvalid: "Gib eine gültige E-Mail ein (z. B. name@domain.de)",
     finalSummary: "Endübersicht",
@@ -741,6 +747,8 @@ export const UI_TEXT: Record<UiLanguage, Record<string, string>> = {
     checkoutCustomerAllergensSummary: "Alergias declaradas: {allergens}",
     checkoutCustomerAllergensPrivacy:
       "La información sobre alergias e intolerancias son datos de salud, tratados solo para preparar tu pedido y sobre la base de tu consentimiento (art. 9 RGPD). Facilitarla es opcional.",
+    checkoutPrivacyNotice: "Al enviar el pedido confirmas haber leído la {link}.",
+    checkoutPrivacyNoticeLink: "Política de privacidad",
     phoneInvalid: "Introduce un número de teléfono de 10 dígitos",
     emailInvalid: "Introduce un email válido (ej. nombre@dominio.com)",
     finalSummary: "Resumen final",
@@ -974,6 +982,8 @@ export const UI_TEXT: Record<UiLanguage, Record<string, string>> = {
     checkoutCustomerAllergensSummary: "Allergies déclarées : {allergens}",
     checkoutCustomerAllergensPrivacy:
       "Les informations sur les allergies et intolérances sont des données de santé, traitées uniquement pour préparer ta commande et sur la base de ton consentement (art. 9 RGPD). Les fournir est facultatif.",
+    checkoutPrivacyNotice: "En envoyant la commande, tu confirmes avoir pris connaissance de la {link}.",
+    checkoutPrivacyNoticeLink: "Politique de confidentialité",
     allergensTitle: "Allergènes",
     filterDishesByAllergens: "Filtrer les plats selon les allergènes",
     filterIngredientsByAllergens: "Filtrer les ingrédients selon les allergènes",
@@ -1183,6 +1193,8 @@ export const UI_TEXT: Record<UiLanguage, Record<string, string>> = {
     checkoutCustomerAllergensSummary: "已声明过敏：{allergens}",
     checkoutCustomerAllergensPrivacy:
       "过敏和不耐受信息属于健康数据，仅在您同意的基础上用于准备您的订单（GDPR 第9条）。是否提供由您自愿决定。",
+    checkoutPrivacyNotice: "提交订单即表示您已阅读{link}。",
+    checkoutPrivacyNoticeLink: "隐私政策",
     allergensTitle: "过敏原",
     filterDishesByAllergens: "按过敏原筛选菜品",
     filterIngredientsByAllergens: "按过敏原筛选配料",
@@ -1392,6 +1404,8 @@ export const UI_TEXT: Record<UiLanguage, Record<string, string>> = {
     checkoutCustomerAllergensSummary: "申告されたアレルギー：{allergens}",
     checkoutCustomerAllergensPrivacy:
       "アレルギー・不耐症の情報は健康データであり、あなたの同意に基づき注文の準備のためにのみ利用されます（GDPR第9条）。提供は任意です。",
+    checkoutPrivacyNotice: "注文を送信することで、{link}を確認したものとみなされます。",
+    checkoutPrivacyNoticeLink: "プライバシーポリシー",
     allergensTitle: "アレルゲン",
     filterDishesByAllergens: "アレルゲンで料理を絞り込む",
     filterIngredientsByAllergens: "アレルゲンで具材を絞り込む",
